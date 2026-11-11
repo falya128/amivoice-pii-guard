@@ -1,0 +1,1151 @@
+{
+  "results": [
+    {
+      "tokens": [
+        {
+          "written": "お電話",
+          "confidence": 1.0,
+          "starttime": 160,
+          "endtime": 720,
+          "spoken": "おでんわ"
+        },
+        {
+          "written": "ありがとうございます",
+          "confidence": 1.0,
+          "starttime": 720,
+          "endtime": 1824,
+          "spoken": "ありがとうございます"
+        },
+        {
+          "written": "。",
+          "confidence": 0.84,
+          "starttime": 1824,
+          "endtime": 2144,
+          "spoken": "_"
+        },
+        {
+          "written": "サンプル",
+          "confidence": 0.95,
+          "starttime": 2488,
+          "endtime": 3016,
+          "spoken": "さんぷる"
+        },
+        {
+          "written": "通販",
+          "confidence": 1.0,
+          "starttime": 3016,
+          "endtime": 3400,
+          "spoken": "つうはん"
+        },
+        {
+          "written": "カスタマーセンター",
+          "confidence": 0.93,
+          "starttime": 3400,
+          "endtime": 4376,
+          "spoken": "かすたまーせんたー"
+        },
+        {
+          "written": "で",
+          "confidence": 1.0,
+          "starttime": 4376,
+          "endtime": 4472,
+          "spoken": "で"
+        },
+        {
+          "written": "ございます",
+          "confidence": 1.0,
+          "starttime": 4472,
+          "endtime": 5032,
+          "spoken": "ございます"
+        },
+        {
+          "written": "。",
+          "confidence": 0.72,
+          "starttime": 5032,
+          "endtime": 5320,
+          "spoken": "_"
+        },
+        {
+          "written": "お",
+          "confidence": 1.0,
+          "starttime": 5320,
+          "endtime": 5480,
+          "spoken": "お"
+        },
+        {
+          "written": "支払い",
+          "confidence": 0.93,
+          "starttime": 5480,
+          "endtime": 5864,
+          "spoken": "しはらい"
+        },
+        {
+          "written": "の",
+          "confidence": 1.0,
+          "starttime": 5864,
+          "endtime": 5960,
+          "spoken": "の"
+        },
+        {
+          "written": "カード",
+          "confidence": 1.0,
+          "starttime": 5960,
+          "endtime": 6248,
+          "spoken": "かーど"
+        },
+        {
+          "written": "の",
+          "confidence": 1.0,
+          "starttime": 6248,
+          "endtime": 6328,
+          "spoken": "の"
+        },
+        {
+          "written": "変更",
+          "confidence": 1.0,
+          "starttime": 6328,
+          "endtime": 6680,
+          "spoken": "へんこう"
+        },
+        {
+          "written": "の",
+          "confidence": 1.0,
+          "starttime": 6680,
+          "endtime": 6792,
+          "spoken": "の"
+        },
+        {
+          "written": "こと",
+          "confidence": 0.92,
+          "starttime": 6792,
+          "endtime": 7000,
+          "spoken": "こと"
+        },
+        {
+          "written": "で",
+          "confidence": 1.0,
+          "starttime": 7000,
+          "endtime": 7128,
+          "spoken": "で"
+        },
+        {
+          "written": "お電話",
+          "confidence": 1.0,
+          "starttime": 7128,
+          "endtime": 7464,
+          "spoken": "おでんわ"
+        },
+        {
+          "written": "した",
+          "confidence": 1.0,
+          "starttime": 7464,
+          "endtime": 7672,
+          "spoken": "した"
+        },
+        {
+          "written": "ん",
+          "confidence": 1.0,
+          "starttime": 7672,
+          "endtime": 7736,
+          "spoken": "ん"
+        },
+        {
+          "written": "です",
+          "confidence": 1.0,
+          "starttime": 7736,
+          "endtime": 7928,
+          "spoken": "です"
+        },
+        {
+          "written": "けど",
+          "confidence": 1.0,
+          "starttime": 7928,
+          "endtime": 8216,
+          "spoken": "けど"
+        },
+        {
+          "written": "かしこまりました",
+          "confidence": 1.0,
+          "starttime": 8656,
+          "endtime": 9712,
+          "spoken": "かしこまりました"
+        },
+        {
+          "written": "。",
+          "confidence": 0.8,
+          "starttime": 9712,
+          "endtime": 9984,
+          "spoken": "_"
+        },
+        {
+          "written": "ご",
+          "confidence": 1.0,
+          "starttime": 10306,
+          "endtime": 10530,
+          "spoken": "ご"
+        },
+        {
+          "written": "本人",
+          "confidence": 1.0,
+          "starttime": 10530,
+          "endtime": 10914,
+          "spoken": "ほんにん"
+        },
+        {
+          "written": "様",
+          "confidence": 1.0,
+          "starttime": 10914,
+          "endtime": 11170,
+          "spoken": "さま"
+        },
+        {
+          "written": "確認",
+          "confidence": 1.0,
+          "starttime": 11170,
+          "endtime": 11554,
+          "spoken": "かくにん"
+        },
+        {
+          "written": "の",
+          "confidence": 1.0,
+          "starttime": 11554,
+          "endtime": 11650,
+          "spoken": "の"
+        },
+        {
+          "written": "ため",
+          "confidence": 1.0,
+          "starttime": 11650,
+          "endtime": 12082,
+          "spoken": "ため"
+        },
+        {
+          "written": "、",
+          "confidence": 0.9,
+          "starttime": 12082,
+          "endtime": 12338,
+          "spoken": "_"
+        },
+        {
+          "written": "会員",
+          "confidence": 1.0,
+          "starttime": 12338,
+          "endtime": 12802,
+          "spoken": "かいいん"
+        },
+        {
+          "written": "番号",
+          "confidence": 1.0,
+          "starttime": 12802,
+          "endtime": 13202,
+          "spoken": "ばんごう"
+        },
+        {
+          "written": "を",
+          "confidence": 0.85,
+          "starttime": 13202,
+          "endtime": 13282,
+          "spoken": "を"
+        },
+        {
+          "written": "お願いいたします",
+          "confidence": 1.0,
+          "starttime": 13282,
+          "endtime": 14194,
+          "spoken": "おねがいいたします"
+        },
+        {
+          "written": "。",
+          "confidence": 0.86,
+          "starttime": 14194,
+          "endtime": 14482,
+          "spoken": "_"
+        },
+        {
+          "written": "会員",
+          "confidence": 1.0,
+          "starttime": 14628,
+          "endtime": 15012,
+          "spoken": "かいいん"
+        },
+        {
+          "written": "番号",
+          "confidence": 1.0,
+          "starttime": 15012,
+          "endtime": 15396,
+          "spoken": "ばんごう"
+        },
+        {
+          "written": "は",
+          "confidence": 0.98,
+          "starttime": 15396,
+          "endtime": 15572,
+          "spoken": "は"
+        },
+        {
+          "written": "C",
+          "confidence": 0.82,
+          "starttime": 15604,
+          "endtime": 16036,
+          "spoken": "しー"
+        },
+        {
+          "written": "9",
+          "confidence": 1.0,
+          "starttime": 16180,
+          "endtime": 16452,
+          "spoken": "きゅう"
+        },
+        {
+          "written": "7",
+          "confidence": 1.0,
+          "starttime": 16452,
+          "endtime": 16660,
+          "spoken": "なな"
+        },
+        {
+          "written": "3",
+          "confidence": 1.0,
+          "starttime": 16660,
+          "endtime": 16820,
+          "spoken": "さん"
+        },
+        {
+          "written": "-",
+          "confidence": 1.0,
+          "starttime": 16820,
+          "endtime": 17076,
+          "spoken": "の"
+        },
+        {
+          "written": "8",
+          "confidence": 0.76,
+          "starttime": 17252,
+          "endtime": 17700,
+          "spoken": "えいと"
+        },
+        {
+          "written": "1",
+          "confidence": 1.0,
+          "starttime": 17876,
+          "endtime": 18148,
+          "spoken": "いち"
+        },
+        {
+          "written": "0",
+          "confidence": 1.0,
+          "starttime": 18148,
+          "endtime": 18356,
+          "spoken": "ぜろ"
+        },
+        {
+          "written": "4",
+          "confidence": 1.0,
+          "starttime": 18356,
+          "endtime": 18516,
+          "spoken": "よん"
+        },
+        {
+          "written": "5",
+          "confidence": 1.0,
+          "starttime": 18516,
+          "endtime": 18708,
+          "spoken": "ご"
+        },
+        {
+          "written": "です",
+          "confidence": 1.0,
+          "starttime": 18772,
+          "endtime": 19236,
+          "spoken": "です"
+        },
+        {
+          "written": "。",
+          "confidence": 0.87,
+          "starttime": 19236,
+          "endtime": 19492,
+          "spoken": "_"
+        },
+        {
+          "written": "ありがとうございます",
+          "confidence": 1.0,
+          "starttime": 19532,
+          "endtime": 20812,
+          "spoken": "ありがとうございます"
+        },
+        {
+          "written": "。",
+          "confidence": 0.5,
+          "starttime": 20860,
+          "endtime": 21084,
+          "spoken": "_"
+        },
+        {
+          "written": "続い",
+          "confidence": 1.0,
+          "starttime": 21492,
+          "endtime": 21956,
+          "spoken": "つづい"
+        },
+        {
+          "written": "て",
+          "confidence": 1.0,
+          "starttime": 21956,
+          "endtime": 22212,
+          "spoken": "て"
+        },
+        {
+          "written": "お",
+          "confidence": 1.0,
+          "starttime": 22436,
+          "endtime": 22612,
+          "spoken": "お"
+        },
+        {
+          "written": "名前",
+          "confidence": 1.0,
+          "starttime": 22612,
+          "endtime": 22948,
+          "spoken": "なまえ"
+        },
+        {
+          "written": "と",
+          "confidence": 1.0,
+          "starttime": 22948,
+          "endtime": 23060,
+          "spoken": "と"
+        },
+        {
+          "written": "生年月日",
+          "confidence": 1.0,
+          "starttime": 23060,
+          "endtime": 23764,
+          "spoken": "せいねんがっぴ"
+        },
+        {
+          "written": "を",
+          "confidence": 1.0,
+          "starttime": 23764,
+          "endtime": 23876,
+          "spoken": "を"
+        },
+        {
+          "written": "お願いいたします",
+          "confidence": 1.0,
+          "starttime": 23876,
+          "endtime": 24772,
+          "spoken": "おねがいいたします"
+        },
+        {
+          "written": "。",
+          "confidence": 0.86,
+          "starttime": 24772,
+          "endtime": 25092,
+          "spoken": "_"
+        },
+        {
+          "written": "清水",
+          "confidence": 0.97,
+          "starttime": 25404,
+          "endtime": 25788,
+          "spoken": "しみず"
+        },
+        {
+          "written": "由貴",
+          "confidence": 0.99,
+          "starttime": 25788,
+          "endtime": 26060,
+          "spoken": "ゆき"
+        },
+        {
+          "written": "です",
+          "confidence": 1.0,
+          "starttime": 26092,
+          "endtime": 26508,
+          "spoken": "です"
+        },
+        {
+          "written": "。",
+          "confidence": 0.92,
+          "starttime": 26556,
+          "endtime": 26796,
+          "spoken": "_"
+        },
+        {
+          "written": "生年月日",
+          "confidence": 1.0,
+          "starttime": 27122,
+          "endtime": 27858,
+          "spoken": "せいねんがっぴ"
+        },
+        {
+          "written": "は",
+          "confidence": 1.0,
+          "starttime": 27858,
+          "endtime": 27986,
+          "spoken": "は"
+        },
+        {
+          "written": "1991年",
+          "confidence": 1.0,
+          "starttime": 28018,
+          "endtime": 29346,
+          "spoken": "せんきゅうひゃくきゅうじゅういちねん"
+        },
+        {
+          "written": "の",
+          "confidence": 1.0,
+          "starttime": 29346,
+          "endtime": 29442,
+          "spoken": "の"
+        },
+        {
+          "written": "3月",
+          "confidence": 1.0,
+          "starttime": 29442,
+          "endtime": 29858,
+          "spoken": "さんがつ"
+        },
+        {
+          "written": "15日",
+          "confidence": 1.0,
+          "starttime": 29858,
+          "endtime": 30450,
+          "spoken": "じゅうごにち"
+        },
+        {
+          "written": "です",
+          "confidence": 1.0,
+          "starttime": 30482,
+          "endtime": 30898,
+          "spoken": "です"
+        },
+        {
+          "written": "。",
+          "confidence": 0.82,
+          "starttime": 30898,
+          "endtime": 31186,
+          "spoken": "_"
+        },
+        {
+          "written": "清水",
+          "confidence": 0.96,
+          "starttime": 31376,
+          "endtime": 31952,
+          "spoken": "しみず"
+        },
+        {
+          "written": "様",
+          "confidence": 1.0,
+          "starttime": 31984,
+          "endtime": 32448,
+          "spoken": "さま"
+        },
+        {
+          "written": "ご",
+          "confidence": 1.0,
+          "starttime": 32624,
+          "endtime": 32848,
+          "spoken": "ご"
+        },
+        {
+          "written": "本人",
+          "confidence": 1.0,
+          "starttime": 32848,
+          "endtime": 33232,
+          "spoken": "ほんにん"
+        },
+        {
+          "written": "様",
+          "confidence": 1.0,
+          "starttime": 33232,
+          "endtime": 33456,
+          "spoken": "さま"
+        },
+        {
+          "written": "の",
+          "confidence": 1.0,
+          "starttime": 33456,
+          "endtime": 33568,
+          "spoken": "の"
+        },
+        {
+          "written": "確認",
+          "confidence": 1.0,
+          "starttime": 33568,
+          "endtime": 33984,
+          "spoken": "かくにん"
+        },
+        {
+          "written": "が",
+          "confidence": 0.99,
+          "starttime": 33984,
+          "endtime": 34112,
+          "spoken": "が"
+        },
+        {
+          "written": "取れ",
+          "confidence": 0.89,
+          "starttime": 34112,
+          "endtime": 34304,
+          "spoken": "とれ"
+        },
+        {
+          "written": "ました",
+          "confidence": 1.0,
+          "starttime": 34304,
+          "endtime": 34736,
+          "spoken": "ました"
+        },
+        {
+          "written": "。",
+          "confidence": 0.84,
+          "starttime": 34736,
+          "endtime": 35072,
+          "spoken": "_"
+        },
+        {
+          "written": "新しい",
+          "confidence": 0.99,
+          "starttime": 35072,
+          "endtime": 35600,
+          "spoken": "あたらしい"
+        },
+        {
+          "written": "カード",
+          "confidence": 1.0,
+          "starttime": 35600,
+          "endtime": 35920,
+          "spoken": "かーど"
+        },
+        {
+          "written": "番号",
+          "confidence": 1.0,
+          "starttime": 35920,
+          "endtime": 36336,
+          "spoken": "ばんごう"
+        },
+        {
+          "written": "を",
+          "confidence": 0.83,
+          "starttime": 36336,
+          "endtime": 36400,
+          "spoken": "を"
+        },
+        {
+          "written": "お願いいたします",
+          "confidence": 1.0,
+          "starttime": 36400,
+          "endtime": 37440,
+          "spoken": "おねがいいたします"
+        },
+        {
+          "written": "。",
+          "confidence": 0.9,
+          "starttime": 37440,
+          "endtime": 37632,
+          "spoken": "_"
+        },
+        {
+          "written": "あの",
+          "confidence": 0.96,
+          "starttime": 37778,
+          "endtime": 38162,
+          "spoken": "あの"
+        },
+        {
+          "written": "カード",
+          "confidence": 1.0,
+          "starttime": 38386,
+          "endtime": 38706,
+          "spoken": "かーど"
+        },
+        {
+          "written": "番号",
+          "confidence": 1.0,
+          "starttime": 38706,
+          "endtime": 39074,
+          "spoken": "ばんごう"
+        },
+        {
+          "written": "は",
+          "confidence": 1.0,
+          "starttime": 39074,
+          "endtime": 39250,
+          "spoken": "は"
+        },
+        {
+          "written": "4",
+          "confidence": 1.0,
+          "starttime": 39282,
+          "endtime": 39506,
+          "spoken": "よん"
+        },
+        {
+          "written": "4",
+          "confidence": 1.0,
+          "starttime": 39506,
+          "endtime": 39666,
+          "spoken": "よん"
+        },
+        {
+          "written": "3",
+          "confidence": 1.0,
+          "starttime": 39666,
+          "endtime": 39842,
+          "spoken": "さん"
+        },
+        {
+          "written": "7",
+          "confidence": 1.0,
+          "starttime": 39842,
+          "endtime": 40162,
+          "spoken": "なな"
+        },
+        {
+          "written": "0",
+          "confidence": 1.0,
+          "starttime": 40306,
+          "endtime": 40642,
+          "spoken": "ぜろ"
+        },
+        {
+          "written": "1",
+          "confidence": 1.0,
+          "starttime": 40642,
+          "endtime": 40834,
+          "spoken": "いち"
+        },
+        {
+          "written": "0",
+          "confidence": 0.92,
+          "starttime": 40834,
+          "endtime": 41090,
+          "spoken": "まる"
+        },
+        {
+          "written": "-",
+          "confidence": 1.0,
+          "starttime": 41090,
+          "endtime": 41186,
+          "spoken": "の"
+        },
+        {
+          "written": "4",
+          "confidence": 1.0,
+          "starttime": 41186,
+          "endtime": 41346,
+          "spoken": "よん"
+        },
+        {
+          "written": "5",
+          "confidence": 1.0,
+          "starttime": 41346,
+          "endtime": 41442,
+          "spoken": "ご"
+        },
+        {
+          "written": "4",
+          "confidence": 1.0,
+          "starttime": 41442,
+          "endtime": 41618,
+          "spoken": "よん"
+        },
+        {
+          "written": "9",
+          "confidence": 1.0,
+          "starttime": 41618,
+          "endtime": 41778,
+          "spoken": "きゅう"
+        },
+        {
+          "written": "-",
+          "confidence": 1.0,
+          "starttime": 41778,
+          "endtime": 41890,
+          "spoken": "の"
+        },
+        {
+          "written": "1",
+          "confidence": 1.0,
+          "starttime": 41890,
+          "endtime": 42066,
+          "spoken": "いち"
+        },
+        {
+          "written": "6",
+          "confidence": 0.97,
+          "starttime": 42066,
+          "endtime": 42258,
+          "spoken": "ろく"
+        },
+        {
+          "written": "1",
+          "confidence": 0.83,
+          "starttime": 42258,
+          "endtime": 42466,
+          "spoken": "いち"
+        },
+        {
+          "written": "2",
+          "confidence": 1.0,
+          "starttime": 42466,
+          "endtime": 42674,
+          "spoken": "に"
+        },
+        {
+          "written": "です",
+          "confidence": 1.0,
+          "starttime": 42722,
+          "endtime": 43170,
+          "spoken": "です"
+        },
+        {
+          "written": "。",
+          "confidence": 0.85,
+          "starttime": 43170,
+          "endtime": 43394,
+          "spoken": "_"
+        },
+        {
+          "written": "ありがとうございます",
+          "confidence": 1.0,
+          "starttime": 43754,
+          "endtime": 45034,
+          "spoken": "ありがとうございます"
+        },
+        {
+          "written": "。",
+          "confidence": 0.65,
+          "starttime": 45082,
+          "endtime": 45338,
+          "spoken": "_"
+        },
+        {
+          "written": "有効",
+          "confidence": 1.0,
+          "starttime": 45722,
+          "endtime": 46154,
+          "spoken": "ゆうこう"
+        },
+        {
+          "written": "期限",
+          "confidence": 1.0,
+          "starttime": 46154,
+          "endtime": 46506,
+          "spoken": "きげん"
+        },
+        {
+          "written": "を",
+          "confidence": 1.0,
+          "starttime": 46506,
+          "endtime": 46618,
+          "spoken": "を"
+        },
+        {
+          "written": "お願いいたします",
+          "confidence": 1.0,
+          "starttime": 46618,
+          "endtime": 47530,
+          "spoken": "おねがいいたします"
+        },
+        {
+          "written": "。",
+          "confidence": 0.88,
+          "starttime": 47530,
+          "endtime": 47834,
+          "spoken": "_"
+        },
+        {
+          "written": "10月",
+          "confidence": 1.0,
+          "starttime": 48106,
+          "endtime": 48586,
+          "spoken": "じゅうがつ"
+        },
+        {
+          "written": "の",
+          "confidence": 1.0,
+          "starttime": 48586,
+          "endtime": 48842,
+          "spoken": "の"
+        },
+        {
+          "written": "27年",
+          "confidence": 1.0,
+          "starttime": 49018,
+          "endtime": 49818,
+          "spoken": "にじゅうななねん"
+        },
+        {
+          "written": "です",
+          "confidence": 1.0,
+          "starttime": 49850,
+          "endtime": 50298,
+          "spoken": "です"
+        },
+        {
+          "written": "。",
+          "confidence": 0.86,
+          "starttime": 50298,
+          "endtime": 50490,
+          "spoken": "_"
+        },
+        {
+          "written": "ありがとうございます",
+          "confidence": 1.0,
+          "starttime": 50756,
+          "endtime": 52036,
+          "spoken": "ありがとうございます"
+        },
+        {
+          "written": "。",
+          "confidence": 0.64,
+          "starttime": 52084,
+          "endtime": 52340,
+          "spoken": "_"
+        },
+        {
+          "written": "手数料",
+          "confidence": 1.0,
+          "starttime": 52740,
+          "endtime": 53300,
+          "spoken": "てすうりょう"
+        },
+        {
+          "written": "は",
+          "confidence": 1.0,
+          "starttime": 53300,
+          "endtime": 53444,
+          "spoken": "は"
+        },
+        {
+          "written": "かかり",
+          "confidence": 0.98,
+          "starttime": 53444,
+          "endtime": 53764,
+          "spoken": "かかり"
+        },
+        {
+          "written": "ません",
+          "confidence": 1.0,
+          "starttime": 53764,
+          "endtime": 54196,
+          "spoken": "ません"
+        },
+        {
+          "written": "。",
+          "confidence": 0.89,
+          "starttime": 54196,
+          "endtime": 54244,
+          "spoken": "_"
+        },
+        {
+          "written": "7月",
+          "confidence": 1.0,
+          "starttime": 54244,
+          "endtime": 54788,
+          "spoken": "しちがつ"
+        },
+        {
+          "written": "22日",
+          "confidence": 1.0,
+          "starttime": 54788,
+          "endtime": 55604,
+          "spoken": "にじゅうににち"
+        },
+        {
+          "written": "の",
+          "confidence": 1.0,
+          "starttime": 55668,
+          "endtime": 55844,
+          "spoken": "の"
+        },
+        {
+          "written": "ご",
+          "confidence": 1.0,
+          "starttime": 55844,
+          "endtime": 55972,
+          "spoken": "ご"
+        },
+        {
+          "written": "請求",
+          "confidence": 1.0,
+          "starttime": 55972,
+          "endtime": 56356,
+          "spoken": "せいきゅう"
+        },
+        {
+          "written": "分",
+          "confidence": 1.0,
+          "starttime": 56356,
+          "endtime": 56564,
+          "spoken": "ぶん"
+        },
+        {
+          "written": "から",
+          "confidence": 1.0,
+          "starttime": 56564,
+          "endtime": 56772,
+          "spoken": "から"
+        },
+        {
+          "written": "切り替わり",
+          "confidence": 0.79,
+          "starttime": 56772,
+          "endtime": 57284,
+          "spoken": "きりかわり"
+        },
+        {
+          "written": "ます",
+          "confidence": 1.0,
+          "starttime": 57284,
+          "endtime": 57652,
+          "spoken": "ます"
+        },
+        {
+          "written": "。",
+          "confidence": 0.93,
+          "starttime": 57652,
+          "endtime": 57892,
+          "spoken": "_"
+        },
+        {
+          "written": "他",
+          "confidence": 1.0,
+          "starttime": 58338,
+          "endtime": 58594,
+          "spoken": "ほか"
+        },
+        {
+          "written": "に",
+          "confidence": 1.0,
+          "starttime": 58594,
+          "endtime": 58722,
+          "spoken": "に"
+        },
+        {
+          "written": "ご",
+          "confidence": 1.0,
+          "starttime": 58722,
+          "endtime": 58834,
+          "spoken": "ご"
+        },
+        {
+          "written": "不明",
+          "confidence": 1.0,
+          "starttime": 58834,
+          "endtime": 59106,
+          "spoken": "ふめい"
+        },
+        {
+          "written": "な",
+          "confidence": 1.0,
+          "starttime": 59106,
+          "endtime": 59234,
+          "spoken": "な"
+        },
+        {
+          "written": "点",
+          "confidence": 1.0,
+          "starttime": 59234,
+          "endtime": 59426,
+          "spoken": "てん"
+        },
+        {
+          "written": "は",
+          "confidence": 1.0,
+          "starttime": 59426,
+          "endtime": 59538,
+          "spoken": "は"
+        },
+        {
+          "written": "ございます",
+          "confidence": 1.0,
+          "starttime": 59538,
+          "endtime": 60082,
+          "spoken": "ございます"
+        },
+        {
+          "written": "か",
+          "confidence": 1.0,
+          "starttime": 60082,
+          "endtime": 60306,
+          "spoken": "か"
+        },
+        {
+          "written": "。",
+          "confidence": 0.94,
+          "starttime": 60306,
+          "endtime": 60594,
+          "spoken": "_"
+        },
+        {
+          "written": "いえ",
+          "confidence": 1.0,
+          "starttime": 60600,
+          "endtime": 61256,
+          "spoken": "いえ"
+        },
+        {
+          "written": "、",
+          "confidence": 0.76,
+          "starttime": 61256,
+          "endtime": 61352,
+          "spoken": "_"
+        },
+        {
+          "written": "大丈夫",
+          "confidence": 1.0,
+          "starttime": 61352,
+          "endtime": 61896,
+          "spoken": "だいじょうぶ"
+        },
+        {
+          "written": "です",
+          "confidence": 1.0,
+          "starttime": 61896,
+          "endtime": 62280,
+          "spoken": "です"
+        },
+        {
+          "written": "。",
+          "confidence": 0.77,
+          "starttime": 62280,
+          "endtime": 62536,
+          "spoken": "_"
+        },
+        {
+          "written": "お電話",
+          "confidence": 1.0,
+          "starttime": 62742,
+          "endtime": 63302,
+          "spoken": "おでんわ"
+        },
+        {
+          "written": "ありがとうございました",
+          "confidence": 1.0,
+          "starttime": 63302,
+          "endtime": 64518,
+          "spoken": "ありがとうございました"
+        },
+        {
+          "written": "。",
+          "confidence": 0.93,
+          "starttime": 64518,
+          "endtime": 64854,
+          "spoken": "_"
+        }
+      ],
+      "confidence": 0.9962632,
+      "starttime": 0,
+      "endtime": 64854,
+      "tags": [],
+      "rulename": "",
+      "text": "お電話ありがとうございます。サンプル通販カスタマーセンターでございます。お支払いのカードの変更のことでお電話したんですけどかしこまりました。ご本人様確認のため、会員番号をお願いいたします。会員番号はC973-81045です。ありがとうございます。続いてお名前と生年月日をお願いいたします。清水由貴です。生年月日は1991年の3月15日です。清水様ご本人様の確認が取れました。新しいカード番号をお願いいたします。あのカード番号は4437010-4549-1612です。ありがとうございます。有効期限をお願いいたします。10月の27年です。ありがとうございます。手数料はかかりません。7月22日のご請求分から切り替わります。他にご不明な点はございますか。いえ、大丈夫です。お電話ありがとうございました。"
+    }
+  ],
+  "text": "お電話ありがとうございます。サンプル通販カスタマーセンターでございます。お支払いのカードの変更のことでお電話したんですけどかしこまりました。ご本人様確認のため、会員番号をお願いいたします。会員番号はC973-81045です。ありがとうございます。続いてお名前と生年月日をお願いいたします。清水由貴です。生年月日は1991年の3月15日です。清水様ご本人様の確認が取れました。新しいカード番号をお願いいたします。あのカード番号は4437010-4549-1612です。ありがとうございます。有効期限をお願いいたします。10月の27年です。ありがとうございます。手数料はかかりません。7月22日のご請求分から切り替わります。他にご不明な点はございますか。いえ、大丈夫です。お電話ありがとうございました。",
+  "code": "",
+  "message": ""
+}
