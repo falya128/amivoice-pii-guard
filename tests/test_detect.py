@@ -263,6 +263,24 @@ class FailOpen(unittest.TestCase):
         self.assertEqual(pii_keywords(toks("カード の 変更 です")), [])
 
 
+class Freeze(unittest.TestCase):
+    def test_status_reports_changes(self):
+        from piiguard import freeze
+        with tempfile.TemporaryDirectory() as tmp:
+            orig = freeze.FREEZE_FILE
+            try:
+                freeze.FREEZE_FILE = Path(tmp) / "rules_freeze.json"
+                self.assertEqual(freeze.status()["state"], "not frozen")
+                hashes = freeze.rule_hashes()
+                freeze.FREEZE_FILE.write_text('{"hashes": %s}' % str(hashes).replace("'", '"'), encoding="utf-8")
+                self.assertEqual(freeze.status()["state"], "frozen")
+                hashes["piiguard/detect.py"] = "0" * 64
+                freeze.FREEZE_FILE.write_text('{"hashes": %s}' % str(hashes).replace("'", '"'), encoding="utf-8")
+                self.assertEqual(freeze.status()["changed"], ["piiguard/detect.py"])
+            finally:
+                freeze.FREEZE_FILE = orig
+
+
 class MultiDigitReadings(unittest.TestCase):
     """読みが複数の数字になる誤認識の語（「至急/しきゅう」＝4 9）は、
     伏せられもせず、漏れにも数えられていなかった。"""
