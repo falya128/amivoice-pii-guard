@@ -132,7 +132,7 @@ class TokenMethod(unittest.TestCase):
 
     def test_email_around_at(self):
         t = toks("アドレス は 、 山田 @ example . co . jp です")
-        # 句読点のトークン（「.」）は意図して伏せずに残す
+        # 句読点のトークン（「.」）は意図してマスクせずに残す
         self.assertEqual(masked_words(t, detect_m2(t)), ["山田", "@", "example", "co", "jp"])
 
     def test_address_span_survives_unsure_period(self):
@@ -157,7 +157,7 @@ class TokenMethod(unittest.TestCase):
         self.assertEqual(masked_words(t, detect_m2(t)), ["石川", "拓也"])
 
     def test_email_span_stops_at_tld(self):
-        # 認識器が「です」を落とした：オペレーターの次の文は伏せずに残る
+        # 音声認識が「です」を落とした：オペレーターの次の文はマスクせずに残る
         t = toks("アドレス は 、 山田 @ example . JP 他 に ご 不明 な 点 は")
         self.assertEqual(masked_words(t, detect_m2(t)), ["山田", "@", "example", "JP"])
 
@@ -190,7 +190,7 @@ class TokenMethod(unittest.TestCase):
         self.assertEqual(masked_words(t, detect_m2(t)), ["木村"])
 
     def test_one_token_member_keyword_is_member_id(self):
-        # 「会員番号」を1トークンで書く認識器：それでも英字には会員番号の文脈が要る
+        # 「会員番号」を1トークンで書く音声認識：それでも英字には会員番号の文脈が要る
         t = toks("会員番号 は E F G です")
         self.assertEqual(masked_words(t, detect_m2(t)), ["E", "F", "G"])
 
@@ -227,7 +227,7 @@ class AudioMask(unittest.TestCase):
 
     def test_gapfill_reaches_neighbours(self):
         t = toks("a b c d e")
-        t[2].start, t[2].end = 600, 690   # 認識器が空けた400ミリ秒のすき間
+        t[2].start, t[2].end = 600, 690   # 音声認識が空けた400ミリ秒のすき間
         t[3].start, t[3].end = 700, 790
         self.assertEqual(intervals(t, {2}, mode="gapfill", pad=10), [(190, 700)])
 
@@ -257,7 +257,7 @@ def with_gap(spec: str, at: int, gap_ms: int) -> list[Token]:
 
 
 class Guard(unittest.TestCase):
-    """安全側に倒す音声のガード：認識された語がない音声を抑える。"""
+    """安全側に倒す音声の保険：認識された語がない音声を抑える。"""
 
     def test_context_suppresses_gap_after_pii_keyword(self):
         t = with_gap("電話番号 を お願い し ます 。 はい ありがとう", 6, 2000)
@@ -321,6 +321,14 @@ class Scoring(unittest.TestCase):
         self.assertEqual(mcnemar_exact(0, 0), 1.0)
         self.assertAlmostEqual(mcnemar_exact(11, 0), 2 / 2 ** 11)
         self.assertAlmostEqual(mcnemar_exact(2, 0), 0.5)
+
+
+class Cli(unittest.TestCase):
+    def test_engine_guessed_from_saved_result(self):
+        from piiguard.__main__ import guess_engine
+        self.assertEqual(guess_engine(toks("番号 は 0")), "a-general")
+        e2e = [Token(0, "番号", None, 0.5, 0, 90), Token(1, "0", None, 0.6, 100, 190)]
+        self.assertEqual(guess_engine(e2e), "a2-ja-general")
 
 
 class SyncLimit(unittest.TestCase):
@@ -397,8 +405,8 @@ def e2e(w: str) -> Token:
 
 
 class JudgeReadsMoreThanTheDetector(unittest.TestCase):
-    """判定は検出器が読めないものも読む：検出器の見落としが、判定の見落としにならないように
-    （本セットで見つかったもの）。"""
+    """判定はマスクのルールが読めないものも読む：マスクのルールの見落としが、判定の見落としにならないように
+    （開発用データで見つかったもの）。"""
     NAME = {"type": "name", "text": "前田真由美", "value": "前田真由美",
             "alts": ["前田", "マエダ", "マユミ", "マエダマユミ"]}
     PHONE0 = {"text": "090-1470-9713", "value": "09014709713", "alts": []}
@@ -432,7 +440,7 @@ class JudgeReadsMoreThanTheDetector(unittest.TestCase):
         self.assertFalse(is_informative(toks("慶野/けいの")[0], self.MEMBER_E))
         self.assertTrue(is_informative(toks("いい")[0], self.MEMBER_E, use_spoken=False))
         self.assertFalse(is_informative(toks("いい")[0], self.MEMBER_K, use_spoken=False))
-        # 伸ばす音を母音で書いたもの、「ー」の落ちたもの（本セット：E2E の「ええ」、Hybrid の「ある」）
+        # 伸ばす音を母音で書いたもの、「ー」の落ちたもの（開発用データ：E2E の「ええ」、Hybrid の「ある」）
         email = {"type": "email", "text": "maeda@example.jp", "value": "maeda@example.jp", "alts": []}
         self.assertTrue(is_informative(e2e("ええ"), email, use_spoken=False))  # maeda の A
         member_r = {"text": "R1814331", "value": "R1814331", "alts": []}
@@ -515,9 +523,54 @@ class Freeze(unittest.TestCase):
                 freeze.FREEZE_FILE = orig
 
 
+class CliExitStatus(unittest.TestCase):
+    """保存した結果で端から端まで：出力が書き出され、キーワードの後がマスクされていなければ終了コード3。"""
+
+    def run_cli(self, tokens: list[dict]) -> tuple[int, Path]:
+        import json
+        import subprocess
+        import numpy as np
+        from piiguard.audio import write_wav
+        tmp = Path(tempfile.mkdtemp())
+        write_wav(tmp / "c.wav", np.zeros(16000 * 3, dtype=np.float32), 16000)
+        (tmp / "c.json").write_text(json.dumps({"results": [{"tokens": tokens}]}), encoding="utf-8")
+        r = subprocess.run([sys.executable, "-m", "piiguard", str(tmp / "c.wav"), "--from-json",
+                            str(tmp / "c.json"), "--out", str(tmp / "out")], capture_output=True)
+        return r.returncode, tmp / "out"
+
+    @staticmethod
+    def tok(w, s, a):
+        return {"written": w, "spoken": s, "confidence": 1.0, "starttime": a, "endtime": a + 90}
+
+    def test_masked_number_exits_0(self):
+        words = ["電話番号", "は"] + list("09012345678")
+        code, out = self.run_cli([self.tok(w, DIGIT_KANA.get(w, w), k * 100) for k, w in enumerate(words)])
+        self.assertEqual(code, 0)
+        self.assertEqual((out / "c.masked.txt").read_text(encoding="utf-8").strip(), "電話番号は＊＊＊")
+        self.assertTrue((out / "c.masked.wav").exists())
+
+    def test_unmasked_keyword_exits_3_after_writing(self):
+        code, out = self.run_cli([self.tok("電話番号", "でんわばんごう", 0), self.tok("を", "を", 100),
+                                  self.tok("お願い", "おねがい", 200)])
+        self.assertEqual(code, 3)
+        self.assertTrue((out / "c.masked.txt").exists())
+
+    def test_nothing_recognized_writes_nothing(self):
+        code, out = self.run_cli([])
+        self.assertNotIn(code, (0, 3))
+        self.assertFalse(out.exists())
+
+    def test_result_of_another_recording_is_refused(self):
+        # 3秒の WAV に9秒までの語：その JSON はこの録音の結果ではない
+        words = ["電話番号", "は"] + list("09012345678")
+        code, out = self.run_cli([self.tok(w, DIGIT_KANA.get(w, w), 1000 + k * 600) for k, w in enumerate(words)])
+        self.assertNotIn(code, (0, 3))
+        self.assertFalse(out.exists())
+
+
 class MultiDigitReadings(unittest.TestCase):
     """読みが複数の数字になる誤認識の語（「至急/しきゅう」＝4 9）は、
-    伏せられもせず、漏れにも数えられていなかった。"""
+    マスクされもせず、漏れにも数えられていなかった。"""
 
     def test_reading_splits_into_digits(self):
         from piiguard.detect import reading_digits
@@ -559,7 +612,7 @@ class FreezeScope(unittest.TestCase):
 
 
 class DateAndOffset(unittest.TestCase):
-    """ありえない日付は日付として残さないこと。--offset dev が、本セットをそのエンジンで
+    """ありえない日付は日付として残さないこと。--offset dev が、開発用データをそのエンジンで
     認識していない条件でも動くこと。"""
 
     def test_impossible_date_is_not_a_date(self):
