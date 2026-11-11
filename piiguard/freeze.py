@@ -1,8 +1,8 @@
-"""ルールの凍結：何を伏せるか、どう採点するかを決めるコードの記録。
+"""ルールの固定：何をマスクするか、どう採点するかを決めるコードの記録。
 
-追加セットがテストセットになるのは、最初に採点した後にルールを変えていないときだけ。
+テスト用データがテストになるのは、最初に採点した後にルールを変えていないときだけ。
 `python scripts/freeze.py` は rules_freeze.json（下のファイルの sha256）を書き出す。
-評価のたびに今のハッシュを記録して、まだ一致しているかを示し、追加セットの採点で
+評価のたびに今のハッシュを記録して、まだ一致しているかを示し、テスト用データの採点で
 一致していなければ目立つ警告を出す。
 """
 import hashlib
@@ -10,10 +10,13 @@ import json
 
 from .paths import ROOT
 
-# 何を伏せるか（detect、tokens）、どう採点するか（evaluate と採点のスクリプト。自動の判定で
-# 読めない漏れは review.py で人が確かめる）、どの通話をルールの開発に使ったか（paths.DEV_IDS）
-RULE_FILES = ("piiguard/detect.py", "piiguard/evaluate.py", "piiguard/tokens.py",
-              "piiguard/paths.py", "scripts/evaluate.py", "scripts/review.py")
+# 何をマスクするか（detect、mask_audio、tokens）、どう採点するか（evaluate と採点の
+# スクリプト4つ：マスク後に読み取れた割合と音声のコストは scripts/ で計算し、自動の判定で読めない漏れは
+# review.py で人が確かめる）、音声の読み書き（audio：声が出ている部分の判定とマスクした音声）、
+# どの通話でオフセットを較正するか（paths.DEV_IDS）
+RULE_FILES = ("piiguard/detect.py", "piiguard/mask_audio.py", "piiguard/evaluate.py", "piiguard/tokens.py",
+              "piiguard/paths.py", "piiguard/audio.py", "scripts/evaluate.py", "scripts/mask_audio.py",
+              "scripts/residual.py", "scripts/review.py")
 FREEZE_FILE = ROOT / "rules_freeze.json"
 
 
@@ -34,7 +37,7 @@ def status() -> dict:
 
 
 def check(dataset: str) -> dict:
-    """状態を返す。追加セット（テストセット）を凍結したものでないルールで採点するときは、
+    """状態を返す。テスト用データを固定したものでないルールで採点するときは、
     警告として表示する。"""
     st = status()
     if dataset == "heldout" and st["state"] != "frozen":

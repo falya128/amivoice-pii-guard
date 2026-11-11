@@ -14,6 +14,7 @@ from piiguard.amivoice import SYNC_MAX_BYTES, check_size
 from piiguard.detect import (METHODS, detect_m0, detect_m1, detect_m2, detect_m3, pii_keywords,
                              unmasked_contexts)
 from piiguard.evaluate import assign, is_informative, leaked_spans, mcnemar_exact, wilson
+from piiguard.mask_audio import coverage, intervals, merge, unheard
 from piiguard.tokens import Token, render
 
 DIGIT_KANA = {"0": "ぜろ", "1": "いち", "2": "に", "3": "さん", "4": "よん", "5": "ご",
@@ -217,6 +218,77 @@ class Informative(unittest.TestCase):
         seg = {"text": "yamada.taro@example.com", "value": "yamada.taro@example.com",
                "alts": ["山田", "太郎", "ヤマダ", "タロウ"]}
         self.assertTrue(is_informative(toks("ヤマダ")[0], seg))
+
+
+class AudioMask(unittest.TestCase):
+    def test_token_mode_pads_masked_run(self):
+        t = toks("a b c d e")
+        self.assertEqual(intervals(t, {1, 2}, mode="token", pad=10), [(90, 300)])
+
+    def test_gapfill_reaches_neighbours(self):
+        t = toks("a b c d e")
+        t[2].start, t[2].end = 600, 690   # 認識器が空けた400ミリ秒のすき間
+        t[3].start, t[3].end = 700, 790
+        self.assertEqual(intervals(t, {2}, mode="gapfill", pad=10), [(190, 700)])
+
+    def test_offset_shifts_to_audio_time(self):
+        t = toks("a b c")
+        self.assertEqual(intervals(t, {1}, mode="token", pad=0, offset=40), [(60, 150)])
+
+    def test_coverage(self):
+        self.assertAlmostEqual(coverage([(0, 50), (75, 100)], 0, 100), 0.75)
+        self.assertEqual(coverage([], 10, 10), 1.0)
+
+    def test_render(self):
+        t = toks("電話 は 0 9 0 です")
+        self.assertEqual(render(t, {2, 3, 4}), "電話は＊＊＊です")
+
+    def test_merge_joins_overlaps(self):
+        self.assertEqual(merge([(50, 80), (0, 60), (100, 120)]), [(0, 80), (100, 120)])
+
+
+def with_gap(spec: str, at: int, gap_ms: int) -> list[Token]:
+    """`spec` から作ったトークン。トークン `at` の前に gap_ms の無音（何も認識されない）を入れる。"""
+    t = toks(spec)
+    for x in t[at:]:
+        x.start += gap_ms
+        x.end += gap_ms
+    return t
+
+
+class Guard(unittest.TestCase):
+    """安全側に倒す音声のガード：認識された語がない音声を抑える。"""
+
+    def test_context_suppresses_gap_after_pii_keyword(self):
+        t = with_gap("電話番号 を お願い し ます 。 はい ありがとう", 6, 2000)
+        self.assertEqual(unheard(t, "context"), [(490, 2600)])  # 「。」からではなく「ます」から
+
+    def test_context_ignores_gap_without_keyword(self):
+        t = with_gap("ご用件 を お願い し ます 。 はい ありがとう", 6, 2000)
+        self.assertEqual(unheard(t, "context"), [])
+
+    def test_gap_measured_between_words_not_punctuation(self):
+        t = with_gap("電話番号 を お願い し ます 。 はい", 6, 2000)
+        t[5].end = 2500  # 無音にまたがって伸びた「。」があっても、すき間は隠れない
+        self.assertEqual(unheard(t, "context"), [(490, 2600)])
+
+    def test_all_includes_call_edges(self):
+        t = with_gap("はい ありがとう", 0, 500)
+        self.assertEqual(unheard(t, "all", total_ms=2000), [(0, 500), (690, 2000)])
+
+    def test_off(self):
+        t = with_gap("電話番号 を 。 はい", 3, 2000)
+        self.assertEqual(unheard(t, "off"), [])
+
+    def test_topic_mention_is_not_a_pii_keyword(self):
+        self.assertEqual(pii_keywords(toks("住所 の 変更 です")), [])
+        self.assertEqual(pii_keywords(toks("ご 注文番号 は")), [])
+        self.assertEqual(pii_keywords(toks("ご 住所 を お願い")), [1])
+
+    def test_unmasked_context_warning(self):
+        t = toks("電話番号 を お願い し ます 。 はい 。")
+        self.assertEqual(unmasked_contexts(t, set()), [0])
+        self.assertEqual(unmasked_contexts(t, {6}), [])
 
 
 class Scoring(unittest.TestCase):
@@ -479,6 +551,13 @@ class MultiDigitReadings(unittest.TestCase):
         self.assertFalse(is_informative(toks("確認/かくにん")[0], seg))
 
 
+class FreezeScope(unittest.TestCase):
+    def test_scoring_scripts_are_frozen_too(self):
+        from piiguard.freeze import RULE_FILES
+        for f in ("scripts/evaluate.py", "scripts/mask_audio.py", "scripts/residual.py", "piiguard/paths.py"):
+            self.assertIn(f, RULE_FILES)
+
+
 class DateAndOffset(unittest.TestCase):
     """ありえない日付は日付として残さないこと。--offset dev が、本セットをそのエンジンで
     認識していない条件でも動くこと。"""
@@ -491,6 +570,22 @@ class DateAndOffset(unittest.TestCase):
     def test_possible_date_still_excluded(self):
         t = toks("会員番号 の 件 で 、 12月 31日 に お届け")
         self.assertEqual(detect_m2(t), set())
+
+    def test_dev_offset_falls_back_to_other_conditions(self):
+        root = Path(__file__).resolve().parent.parent
+        sys.path.insert(0, str(root / "scripts"))
+        import mask_audio as script
+        orig = script.asr_dir
+        try:
+            # 「認識した」のは clean16 だけ：tel8 は止まらずにそれで代用する
+            script.asr_dir = lambda e, d, c: orig("a-general", d, "clean16") if c == "clean16" \
+                else Path(tempfile.mkdtemp())
+            off, used = script.dev_offset("a2-ja-general", "tel8")
+            self.assertEqual(used, ["clean16"])
+            self.assertEqual(off, script.dev_offset("a-general", "clean16")[0])
+        finally:
+            script.asr_dir = orig
+
 
 class KatakanaDigits(unittest.TestCase):
     """E2E は聞き違えた数字の読みをカタカナで書き、ほかのかなとつなげる。
