@@ -1,0 +1,2 @@
+# 依存ライブラリは pyproject.toml に書いてある。これでそれらと piiguard パッケージを入れる。
+-e .

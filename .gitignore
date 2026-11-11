@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.venv/
+*.egg-info/
+build/
+*.wav
+# 生成物は入れない。ただし認識結果（有料の API で作った、架空データの結果）は残す
+out/*
+!out/asr/
+data/probe/*.txt
