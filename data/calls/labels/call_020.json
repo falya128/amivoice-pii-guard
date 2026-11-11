@@ -1,0 +1,278 @@
+{
+ "id": "call_020",
+ "scenario": "plan",
+ "backend": "sapi",
+ "voices": {
+  "op": {
+   "backend": "sapi",
+   "name": "Microsoft Haruka",
+   "rate": 1
+  },
+  "cust": {
+   "backend": "sapi",
+   "name": "Microsoft Haruka",
+   "rate": 2
+  }
+ },
+ "duration_ms": 67684,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございます。サンプル通販カスタマーセンターでございます。",
+   "start_ms": 300,
+   "end_ms": 4980
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "あの、料金プランのことでお電話したんですけど。",
+   "start_ms": 5742,
+   "end_ms": 8422
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "かしこまりました。ご本人様確認のため、会員番号をお願いいたします。",
+   "start_ms": 9119,
+   "end_ms": 14549
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "あの、会員番号は、",
+   "start_ms": 15207,
+   "end_ms": 16627
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "P9900086",
+   "start_ms": 16678,
+   "end_ms": 19138,
+   "type": "member_id",
+   "value": "P9900086",
+   "alts": [
+    "9900086"
+   ],
+   "style": "kana"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 19246,
+   "end_ms": 19636
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。続いて、お名前と生年月日をお願いいたします。",
+   "start_ms": 20318,
+   "end_ms": 25468
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "石川花子",
+   "start_ms": 25832,
+   "end_ms": 26602,
+   "type": "name",
+   "value": "石川花子",
+   "alts": [
+    "石川",
+    "イシカワ",
+    "ハナコ",
+    "イシカワハナコ"
+   ],
+   "style": "full"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。生年月日は、",
+   "start_ms": 26746,
+   "end_ms": 28626
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "昭和36年11月23日",
+   "start_ms": 28779,
+   "end_ms": 31149,
+   "type": "birth",
+   "value": "1961-11-23",
+   "alts": [
+    "11月23日"
+   ],
+   "style": "wareki"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 31293,
+   "end_ms": 31683
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "pii",
+   "text": "石川",
+   "start_ms": 32297,
+   "end_ms": 32837,
+   "type": "name",
+   "value": "石川",
+   "alts": [
+    "イシカワ"
+   ],
+   "style": "surname"
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "様、ご本人様の確認がとれました。",
+   "start_ms": 32996,
+   "end_ms": 35656
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "text",
+   "text": "現在のプランは、月額",
+   "start_ms": 36242,
+   "end_ms": 38202
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "2,750円",
+   "start_ms": 38308,
+   "end_ms": 39638,
+   "type": "price"
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "text",
+   "text": "でございます。プランビーですと、月額",
+   "start_ms": 39765,
+   "end_ms": 43265
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "5,500円",
+   "start_ms": 43408,
+   "end_ms": 44358,
+   "type": "price"
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "text",
+   "text": "になります。",
+   "start_ms": 44447,
+   "end_ms": 45127
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "text",
+   "text": "じゃあ、ちょっと考えます。あとで折り返してもらえますか。",
+   "start_ms": 45535,
+   "end_ms": 49355
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "text",
+   "text": "かしこまりました。折り返し先のお電話番号をお願いいたします。",
+   "start_ms": 49895,
+   "end_ms": 54175
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "03-4763-0327",
+   "start_ms": 54879,
+   "end_ms": 57339,
+   "type": "phone",
+   "value": "0347630327",
+   "alts": [],
+   "style": "digits"
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 57436,
+   "end_ms": 57826
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "では、",
+   "start_ms": 58340,
+   "end_ms": 58630
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "30分",
+   "start_ms": 58739,
+   "end_ms": 59369,
+   "type": "count"
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "以内にお電話いたします。",
+   "start_ms": 59517,
+   "end_ms": 60797
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにご不明な点はございますか。",
+   "start_ms": 61207,
+   "end_ms": 63057
+  },
+  {
+   "turn": 13,
+   "spk": "cust",
+   "kind": "text",
+   "text": "いえ、大丈夫です。",
+   "start_ms": 63514,
+   "end_ms": 64854
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 65584,
+   "end_ms": 67184
+  }
+ ]
+}

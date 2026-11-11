@@ -1,0 +1,315 @@
+{
+ "id": "call_021",
+ "scenario": "address_change",
+ "backend": "voicevox",
+ "voices": {
+  "op": {
+   "backend": "voicevox",
+   "name": "青山龍星",
+   "style": "ノーマル",
+   "style_id": 13,
+   "speed": 1.0,
+   "intonation": 1.27,
+   "pitch": -0.002
+  },
+  "cust": {
+   "backend": "voicevox",
+   "name": "冥鳴ひまり",
+   "style": "ノーマル",
+   "style_id": 14,
+   "speed": 1.22,
+   "intonation": 1.22,
+   "pitch": 0.014
+  }
+ },
+ "tts": {
+  "voicevox_version": "0.26.1"
+ },
+ "sha256": "d5426e56cb7e24ee8dab9e7079e12114ab2bbf54c5c66509d5b5ac413f6a924d",
+ "duration_ms": 77111,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございます。サンプル通販カスタマーセンターでございます。",
+   "start_ms": 300,
+   "end_ms": 4880
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "えーと、住所の変更のことでお電話したんですけど。",
+   "start_ms": 5268,
+   "end_ms": 8228
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "かしこまりました。ご本人様確認のため、会員番号をお願いいたします。",
+   "start_ms": 9008,
+   "end_ms": 14468
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "会員番号は、",
+   "start_ms": 15241,
+   "end_ms": 16111
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "C5312960",
+   "start_ms": 16179,
+   "end_ms": 21429,
+   "type": "member_id",
+   "value": "C5312960",
+   "alts": [
+    "C5312906",
+    "5312960"
+   ],
+   "style": "correction"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 21490,
+   "end_ms": 21710
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。続いて、お名前と生年月日をお願いいたします。",
+   "start_ms": 22143,
+   "end_ms": 27283
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "小林真由美",
+   "start_ms": 27702,
+   "end_ms": 28972,
+   "type": "name",
+   "value": "小林真由美",
+   "alts": [
+    "小林",
+    "コバヤシ",
+    "マユミ",
+    "コバヤシマユミ"
+   ],
+   "style": "full"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。生年月日は、",
+   "start_ms": 29014,
+   "end_ms": 30594
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "平成9年8月2日",
+   "start_ms": 30639,
+   "end_ms": 32189,
+   "type": "birth",
+   "value": "1997-08-02",
+   "alts": [
+    "8月2日"
+   ],
+   "style": "wareki"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 32327,
+   "end_ms": 32547
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "pii",
+   "text": "小林",
+   "start_ms": 33271,
+   "end_ms": 33931,
+   "type": "name",
+   "value": "小林",
+   "alts": [
+    "コバヤシ"
+   ],
+   "style": "surname"
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "様、ご本人様の確認がとれました。",
+   "start_ms": 33982,
+   "end_ms": 36922
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "引っ越したので、住所を変えたいんです。新しい住所は、",
+   "start_ms": 37533,
+   "end_ms": 41073
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "東京都世田谷区桜丘4の25の17 サンライズ中央304号室",
+   "start_ms": 41232,
+   "end_ms": 47472,
+   "type": "address",
+   "value": "東京都世田谷区桜丘4-25-17 サンライズ中央304",
+   "alts": [
+    "4-25-17"
+   ],
+   "style": "no_kana"
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 47584,
+   "end_ms": 47804
+  },
+  {
+   "turn": 8,
+   "spk": "op",
+   "kind": "text",
+   "text": "かしこまりました。お電話番号にお変わりはございませんか。",
+   "start_ms": 48336,
+   "end_ms": 52056
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "電話番号も変わりまして、",
+   "start_ms": 52647,
+   "end_ms": 54087
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "080-9359-9451",
+   "start_ms": 54137,
+   "end_ms": 57897,
+   "type": "phone",
+   "value": "08093599451",
+   "alts": [],
+   "style": "filler"
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 57965,
+   "end_ms": 58185
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "text",
+   "text": "復唱いたします。",
+   "start_ms": 58677,
+   "end_ms": 59777
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "pii",
+   "text": "080-9359-9451",
+   "start_ms": 59923,
+   "end_ms": 63463,
+   "type": "phone",
+   "value": "08093599451",
+   "alts": [],
+   "style": "kana"
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "text",
+   "text": "でよろしいでしょうか。",
+   "start_ms": 63608,
+   "end_ms": 64828
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、大丈夫です。",
+   "start_ms": 65601,
+   "end_ms": 66821
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "変更は",
+   "start_ms": 67192,
+   "end_ms": 67862
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "3営業日",
+   "start_ms": 67917,
+   "end_ms": 68867,
+   "type": "count"
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほどで反映されます。",
+   "start_ms": 68912,
+   "end_ms": 70202
+  },
+  {
+   "turn": 13,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにご不明な点はございますか。",
+   "start_ms": 70666,
+   "end_ms": 72686
+  },
+  {
+   "turn": 14,
+   "spk": "cust",
+   "kind": "text",
+   "text": "いえ、大丈夫です。",
+   "start_ms": 73182,
+   "end_ms": 74422
+  },
+  {
+   "turn": 15,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 74961,
+   "end_ms": 76611
+  }
+ ]
+}

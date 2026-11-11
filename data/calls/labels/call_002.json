@@ -1,0 +1,264 @@
+{
+ "id": "call_002",
+ "scenario": "card_change",
+ "backend": "sapi",
+ "voices": {
+  "op": {
+   "backend": "sapi",
+   "name": "Microsoft Haruka",
+   "rate": 1
+  },
+  "cust": {
+   "backend": "sapi",
+   "name": "Microsoft Haruka",
+   "rate": 2
+  }
+ },
+ "duration_ms": 64983,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございます。サンプル通販カスタマーセンターでございます。",
+   "start_ms": 300,
+   "end_ms": 4980
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "お支払いのカードの変更のことでお電話したんですけど。",
+   "start_ms": 5377,
+   "end_ms": 8177
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "かしこまりました。ご本人様確認のため、会員番号をお願いいたします。",
+   "start_ms": 8704,
+   "end_ms": 14134
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "会員番号は、",
+   "start_ms": 14674,
+   "end_ms": 15534
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "C9731045",
+   "start_ms": 15669,
+   "end_ms": 18679,
+   "type": "member_id",
+   "value": "C9731045",
+   "alts": [
+    "9731045"
+   ],
+   "style": "filler"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 18817,
+   "end_ms": 19207
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。続いて、お名前と生年月日をお願いいたします。",
+   "start_ms": 19575,
+   "end_ms": 24725
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "清水由紀",
+   "start_ms": 25452,
+   "end_ms": 26012,
+   "type": "name",
+   "value": "清水由紀",
+   "alts": [
+    "清水",
+    "シミズ",
+    "ユキ",
+    "シミズユキ"
+   ],
+   "style": "full"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。生年月日は、",
+   "start_ms": 26104,
+   "end_ms": 27984
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "1991年の3月15日",
+   "start_ms": 28051,
+   "end_ms": 30421,
+   "type": "birth",
+   "value": "1991-03-15",
+   "alts": [
+    "3月15日"
+   ],
+   "style": "short"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 30482,
+   "end_ms": 30872
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "pii",
+   "text": "清水",
+   "start_ms": 31426,
+   "end_ms": 31896,
+   "type": "name",
+   "value": "清水",
+   "alts": [
+    "シミズ"
+   ],
+   "style": "surname"
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "様、ご本人様の確認がとれました。",
+   "start_ms": 32035,
+   "end_ms": 34695
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "text",
+   "text": "新しいカード番号をお願いいたします。",
+   "start_ms": 35077,
+   "end_ms": 37407
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "text",
+   "text": "あの、カード番号は、",
+   "start_ms": 37820,
+   "end_ms": 39220
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "4437 0109 4549 1672",
+   "start_ms": 39333,
+   "end_ms": 42633,
+   "type": "card",
+   "value": "4437010945491672",
+   "alts": [],
+   "style": "kana"
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 42749,
+   "end_ms": 43139
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。有効期限をお願いいたします。",
+   "start_ms": 43803,
+   "end_ms": 47473
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "10/27",
+   "start_ms": 48153,
+   "end_ms": 49793,
+   "type": "card_exp",
+   "value": "10/27",
+   "alts": [],
+   "style": "text"
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 49874,
+   "end_ms": 50264
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。手数料はかかりません。",
+   "start_ms": 50801,
+   "end_ms": 54151
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "7月22日",
+   "start_ms": 54277,
+   "end_ms": 55547,
+   "type": "date"
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "のご請求分から切り替わります。",
+   "start_ms": 55689,
+   "end_ms": 57609
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにご不明な点はございますか。",
+   "start_ms": 58409,
+   "end_ms": 60259
+  },
+  {
+   "turn": 13,
+   "spk": "cust",
+   "kind": "text",
+   "text": "いえ、大丈夫です。",
+   "start_ms": 60903,
+   "end_ms": 62243
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 62883,
+   "end_ms": 64483
+  }
+ ]
+}

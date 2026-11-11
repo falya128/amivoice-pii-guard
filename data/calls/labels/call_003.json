@@ -1,0 +1,298 @@
+{
+ "id": "call_003",
+ "scenario": "delivery",
+ "backend": "voicevox",
+ "voices": {
+  "op": {
+   "backend": "voicevox",
+   "name": "玄野武宏",
+   "style": "ノーマル",
+   "style_id": 11,
+   "speed": 1.03,
+   "intonation": 1.01,
+   "pitch": 0.028
+  },
+  "cust": {
+   "backend": "voicevox",
+   "name": "No.7",
+   "style": "ノーマル",
+   "style_id": 29,
+   "speed": 0.92,
+   "intonation": 1.3,
+   "pitch": -0.027
+  }
+ },
+ "tts": {
+  "voicevox_version": "0.26.1"
+ },
+ "sha256": "95f14d8cc7efb67e617aa9fbf54f5d7d603c06745fc64202f2f080be768f21d9",
+ "duration_ms": 72400,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございます。サンプル通販カスタマーセンターでございます。",
+   "start_ms": 300,
+   "end_ms": 4590
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "あの、注文した商品のお届けのことでお電話したんですけど。",
+   "start_ms": 5336,
+   "end_ms": 9586
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "かしこまりました。ご本人様確認のため、会員番号をお願いいたします。",
+   "start_ms": 10077,
+   "end_ms": 14817
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "あの、会員番号は、",
+   "start_ms": 15456,
+   "end_ms": 17406
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "B0803829",
+   "start_ms": 17496,
+   "end_ms": 24056,
+   "type": "member_id",
+   "value": "B0803829",
+   "alts": [
+    "B0803892",
+    "0803829"
+   ],
+   "style": "correction"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 24126,
+   "end_ms": 24356
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。続いて、お名前と生年月日をお願いいたします。",
+   "start_ms": 25051,
+   "end_ms": 29591
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "森直樹",
+   "start_ms": 30297,
+   "end_ms": 31707,
+   "type": "name",
+   "value": "森直樹",
+   "alts": [
+    "森",
+    "モリ",
+    "ナオキ",
+    "モリナオキ"
+   ],
+   "style": "full"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。生年月日は、",
+   "start_ms": 31758,
+   "end_ms": 33638
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "1983年4月11日",
+   "start_ms": 33790,
+   "end_ms": 36650,
+   "type": "birth",
+   "value": "1983-04-11",
+   "alts": [
+    "4月11日"
+   ],
+   "style": "seireki"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 36714,
+   "end_ms": 36944
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "pii",
+   "text": "森",
+   "start_ms": 37546,
+   "end_ms": 37846,
+   "type": "name",
+   "value": "森",
+   "alts": [
+    "モリ"
+   ],
+   "style": "surname"
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "様、ご本人様の確認がとれました。",
+   "start_ms": 37908,
+   "end_ms": 40378
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご注文番号はお分かりになりますか。",
+   "start_ms": 41081,
+   "end_ms": 43131
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、",
+   "start_ms": 43757,
+   "end_ms": 44077
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "nonpii",
+   "text": "9096-2438",
+   "start_ms": 44233,
+   "end_ms": 46213,
+   "type": "order_no"
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 46258,
+   "end_ms": 46488
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "text",
+   "text": "確認いたします。商品は",
+   "start_ms": 47088,
+   "end_ms": 49008
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "2点",
+   "start_ms": 49160,
+   "end_ms": 49570,
+   "type": "count"
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "text",
+   "text": "で、",
+   "start_ms": 49719,
+   "end_ms": 49889
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "2月24日",
+   "start_ms": 49976,
+   "end_ms": 51046,
+   "type": "date"
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "text",
+   "text": "にお届けの予定です。発送のご連絡はメールでよろしいでしょうか。",
+   "start_ms": 51195,
+   "end_ms": 55255
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい。メールアドレスは、",
+   "start_ms": 56008,
+   "end_ms": 57858
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "mori_naoki@example.jp",
+   "start_ms": 57922,
+   "end_ms": 64982,
+   "type": "email",
+   "value": "mori_naoki@example.jp",
+   "alts": [
+    "森",
+    "直樹",
+    "モリ",
+    "ナオキ",
+    "森直樹",
+    "モリナオキ"
+   ],
+   "style": "word"
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 65137,
+   "end_ms": 65367
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにご不明な点はございますか。",
+   "start_ms": 65786,
+   "end_ms": 67616
+  },
+  {
+   "turn": 12,
+   "spk": "cust",
+   "kind": "text",
+   "text": "いえ、大丈夫です。",
+   "start_ms": 68079,
+   "end_ms": 69609
+  },
+  {
+   "turn": 13,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 70320,
+   "end_ms": 71900
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "id": "call_041",
+ "scenario": "address_change",
+ "backend": "voicevox",
+ "voices": {
+  "op": {
+   "backend": "voicevox",
+   "name": "剣崎雌雄",
+   "style": "ノーマル",
+   "style_id": 21,
+   "speed": 1.09,
+   "intonation": 0.98,
+   "pitch": -0.013
+  },
+  "cust": {
+   "backend": "voicevox",
+   "name": "No.7",
+   "style": "ノーマル",
+   "style_id": 29,
+   "speed": 1.21,
+   "intonation": 0.91,
+   "pitch": 0.005
+  }
+ },
+ "tts": {
+  "voicevox_version": "0.26.1"
+ },
+ "sha256": "0138c7b34caedca7dede10cf3c694e906cd9edd89bd7282af2b79cf46cb4171e",
+ "duration_ms": 72419,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございます。サンプル通販カスタマーセンターでございます。",
+   "start_ms": 300,
+   "end_ms": 4710
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "住所の変更のことでお電話したんですけど。",
+   "start_ms": 5457,
+   "end_ms": 7557
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "かしこまりました。ご本人様確認のため、会員番号をお願いいたします。",
+   "start_ms": 8330,
+   "end_ms": 13270
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "会員番号は、",
+   "start_ms": 13910,
+   "end_ms": 14790
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "T0100147",
+   "start_ms": 14850,
+   "end_ms": 19810,
+   "type": "member_id",
+   "value": "T0100147",
+   "alts": [
+    "T1000147",
+    "0100147"
+   ],
+   "style": "correction"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 19935,
+   "end_ms": 20135
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。続いて、お名前と生年月日をお願いいたします。",
+   "start_ms": 20902,
+   "end_ms": 25602
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "前田大輔",
+   "start_ms": 26307,
+   "end_ms": 27517,
+   "type": "name",
+   "value": "前田大輔",
+   "alts": [
+    "前田",
+    "マエダ",
+    "ダイスケ",
+    "マエダダイスケ"
+   ],
+   "style": "full"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。生年月日は、",
+   "start_ms": 27618,
+   "end_ms": 29078
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "1973年2月26日",
+   "start_ms": 29215,
+   "end_ms": 31535,
+   "type": "birth",
+   "value": "1973-02-26",
+   "alts": [
+    "2月26日"
+   ],
+   "style": "seireki"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 31595,
+   "end_ms": 31795
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "pii",
+   "text": "前田",
+   "start_ms": 32252,
+   "end_ms": 32712,
+   "type": "name",
+   "value": "前田",
+   "alts": [
+    "マエダ"
+   ],
+   "style": "surname"
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "様、ご本人様の確認がとれました。",
+   "start_ms": 32869,
+   "end_ms": 35399
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "引っ越したので、住所を変えたいんです。新しい住所は、",
+   "start_ms": 36028,
+   "end_ms": 39388
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "神奈川県横浜市港北区日吉5丁目20番11号 メゾン桜408号室",
+   "start_ms": 39546,
+   "end_ms": 46336,
+   "type": "address",
+   "value": "神奈川県横浜市港北区日吉5-20-11 メゾン桜408",
+   "alts": [
+    "5-20-11"
+   ],
+   "style": "banchi"
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 46466,
+   "end_ms": 46666
+  },
+  {
+   "turn": 8,
+   "spk": "op",
+   "kind": "text",
+   "text": "かしこまりました。お電話番号にお変わりはございませんか。",
+   "start_ms": 47129,
+   "end_ms": 50609
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "電話番号も変わりまして、",
+   "start_ms": 51195,
+   "end_ms": 52545
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "03-0102-1904",
+   "start_ms": 52589,
+   "end_ms": 55049,
+   "type": "phone",
+   "value": "0301021904",
+   "alts": [],
+   "style": "kana"
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 55162,
+   "end_ms": 55362
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "text",
+   "text": "復唱いたします。",
+   "start_ms": 55745,
+   "end_ms": 56675
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "pii",
+   "text": "03-0102-1904",
+   "start_ms": 56734,
+   "end_ms": 59264,
+   "type": "phone",
+   "value": "0301021904",
+   "alts": [],
+   "style": "kana"
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "text",
+   "text": "でよろしいでしょうか。",
+   "start_ms": 59400,
+   "end_ms": 60470
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、大丈夫です。",
+   "start_ms": 61130,
+   "end_ms": 62370
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "変更は",
+   "start_ms": 63000,
+   "end_ms": 63570
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "3営業日",
+   "start_ms": 63659,
+   "end_ms": 64459,
+   "type": "count"
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほどで反映されます。",
+   "start_ms": 64526,
+   "end_ms": 65606
+  },
+  {
+   "turn": 13,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにご不明な点はございますか。",
+   "start_ms": 66096,
+   "end_ms": 67916
+  },
+  {
+   "turn": 14,
+   "spk": "cust",
+   "kind": "text",
+   "text": "いえ、大丈夫です。",
+   "start_ms": 68676,
+   "end_ms": 69876
+  },
+  {
+   "turn": 15,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 70339,
+   "end_ms": 71919
+  }
+ ]
+}
