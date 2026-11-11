@@ -10,6 +10,9 @@ dependencies = [
     "scipy>=1.13",
 ]
 
+[project.optional-dependencies]
+ui = ["anthropic"]  # Web UI（python -m piiguard.webui）での Claude による要約
+
 [project.scripts]
 piiguard = "piiguard.__main__:main"
 
