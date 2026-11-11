@@ -1,0 +1,358 @@
+"""検出のルール、音声マスク、採点の回帰テスト。
+
+実行：python -m unittest discover -s tests   （pip install -e . の後で）
+
+トークンは「written/spoken@conf」と書く。spoken を省くと written と同じ、
+conf を省くと1.0。音声の区間を予想できるよう、各トークンに100ミリ秒の枠を割り当てる。
+"""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from piiguard.amivoice import SYNC_MAX_BYTES, check_size
+from piiguard.detect import (METHODS, detect_m0, detect_m1, detect_m2, detect_m3, pii_keywords,
+                             unmasked_contexts)
+from piiguard.tokens import Token, render
+
+DIGIT_KANA = {"0": "ぜろ", "1": "いち", "2": "に", "3": "さん", "4": "よん", "5": "ご",
+              "6": "ろく", "7": "なな", "8": "はち", "9": "きゅう", "-": "_"}
+
+
+def toks(spec: str) -> list[Token]:
+    out = []
+    for k, item in enumerate(spec.split()):
+        conf = 1.0
+        if "@" in item and not item.startswith("@"):
+            item, c = item.rsplit("@", 1)
+            conf = float(c)
+        w, _, s = item.partition("/")
+        s = s or DIGIT_KANA.get(w, w)
+        out.append(Token(k, w, s, conf, k * 100, k * 100 + 90))
+    return out
+
+
+def masked_words(tokens, masked):
+    return [t.written for t in tokens if t.i in masked]
+
+
+PHONE = "電話番号 は 0 9 0 - 1 2 3 4 - 5 6 7 8 です 。"
+
+
+class TextMethods(unittest.TestCase):
+    def test_m0_joined_phone(self):
+        t = toks(PHONE)
+        self.assertEqual("".join(masked_words(t, detect_m0(t))), "090-1234-5678")
+
+    def test_m0_misses_comma_split_digits(self):
+        t = toks("電話番号 は 0 9 0 、 1 2 3 4 、 5 6 7 8 です 。")
+        self.assertEqual(detect_m0(t), set())
+
+    def test_m1_normalizes_comma_split_digits(self):
+        t = toks("電話番号 は 0 9 0 、 1 2 3 4 、 5 6 7 8 です 。")
+        self.assertEqual("".join(masked_words(t, detect_m1(t))), "090、1234、5678")
+
+    def test_m1_name_before_sama_but_not_honninsama(self):
+        t = toks("石川 様 、 ご 本人 様 の 確認")
+        self.assertEqual(masked_words(t, detect_m1(t)), ["石川"])
+
+
+class TokenMethod(unittest.TestCase):
+    def test_phone_run(self):
+        t = toks(PHONE)
+        self.assertEqual("".join(masked_words(t, detect_m2(t))), "090-1234-5678")
+
+    def test_spoken_digits_with_filler_inside(self):
+        # 読みが数字の誤認識の語（書かれた数字は1つもない）。
+        # 連なりの途中にフィラーがある
+        t = toks("会員番号 は 区/く 市/し えーと 午/ご 荷/に です")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["区", "市", "えーと", "午", "荷"])
+
+    def test_spoken_only_two_is_not_enough(self):
+        t = toks("会員番号 は 区/く 市/し です")
+        self.assertEqual(detect_m2(t), set())
+
+    def test_spoken_only_needs_three(self):
+        t = toks("ご 本人 様 に お 送り")
+        self.assertEqual(detect_m2(t), set())
+
+    def test_price_and_count_excluded(self):
+        t = toks("月額 1980 円 で 、 3 営業日 ほど です")
+        self.assertEqual(detect_m2(t), set())
+
+    def test_plain_date_excluded_without_birth_context(self):
+        t = toks("商品 は 4月 12日 に お届け")
+        self.assertEqual(detect_m2(t), set())
+
+    def test_birth_date_in_context(self):
+        t = toks("生年月日 は 1985 年 3月 14日 です")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["1985", "年", "3月", "14日"])
+
+    def test_birth_date_era_absorbed(self):
+        t = toks("生年月日 は 昭和 41年 10月 9日 です")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["昭和", "41年", "10月", "9日"])
+
+    def test_long_run_starting_with_month_is_not_a_date(self):
+        # 最初の区切りを「5月」と誤認識したカード番号
+        t = toks("カード 番号 は 5月 8 3 4 5 9 4 1 9 0 です")
+        self.assertIn("5月", masked_words(t, detect_m2(t)))
+        self.assertEqual(len(masked_words(t, detect_m2(t))), 10)
+
+    def test_card_expiry_recognized_as_date(self):
+        t = toks("有効期限 を お願い いたします 。 6月 30日 です")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["6月", "30日"])
+
+    def test_billing_date_after_expiry_not_masked(self):
+        t = toks("有効期限 を お願い いたします 。 5月 の 29年 です 。 ありがとう ございます 。 "
+                 "手数料 は かかり ません 。 6月 12日 の ご請求分 から")
+        self.assertNotIn("6月", masked_words(t, detect_m2(t)))
+
+    def test_order_number_not_masked(self):
+        t = toks("ご注文番号 は お分かり です か 。 はい 、 1234 - 5678 です")
+        self.assertEqual(detect_m2(t), set())
+
+    def test_number_after_other_keyword_still_masked(self):
+        t = toks("お電話番号 を お願い します 。 090 - 1234 - 5678 です")
+        self.assertEqual("".join(masked_words(t, detect_m2(t))), "090-1234-5678")
+
+    def test_spelled_letters_in_email_context(self):
+        t = toks("メール アドレス を お願い します 。 H A S H I です")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["H", "A", "S", "H", "I"])
+
+    def test_letters_without_context_not_masked(self):
+        t = toks("プラン は A B C の 三つ です")
+        self.assertEqual(detect_m2(t), set())
+
+    def test_address_span(self):
+        t = toks("新しい 住所 は 、 大阪府 大阪市 北区 天満 5 丁目 24 番 5 号 です 。")
+        self.assertEqual(masked_words(t, detect_m2(t)),
+                         ["大阪府", "大阪市", "北区", "天満", "5", "丁目", "24", "番", "5", "号"])
+
+    def test_email_around_at(self):
+        t = toks("アドレス は 、 山田 @ example . co . jp です")
+        # 句読点のトークン（「.」）は意図して伏せずに残す
+        self.assertEqual(masked_words(t, detect_m2(t)), ["山田", "@", "example", "co", "jp"])
+
+    def test_address_span_survives_unsure_period(self):
+        t = toks("住所 は 、 大阪府 大阪市 。@0.65 グリーン ハイツ 203 号室 です 。")
+        self.assertEqual(masked_words(t, detect_m2(t)),
+                         ["大阪府", "大阪市", "グリーン", "ハイツ", "203", "号室"])
+
+    def test_address_span_ends_at_sure_period(self):
+        t = toks("住所 は 、 大阪府 大阪市 。 かしこまりました")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["大阪府", "大阪市"])
+
+    def test_name_after_question(self):
+        t = toks("お 名前 を お願い いたします 。 石川 拓也 です 。")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["石川", "拓也"])
+
+    def test_hiragana_given_name(self):
+        t = toks("お 名前 を お願い いたします 。 加藤 さくら です 。")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["加藤", "さくら"])
+
+    def test_filler_before_name(self):
+        t = toks("お 名前 を お願い いたします 。 えーと 石川 拓也 です 。")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["石川", "拓也"])
+
+    def test_email_span_stops_at_tld(self):
+        # 認識器が「です」を落とした：オペレーターの次の文は伏せずに残る
+        t = toks("アドレス は 、 山田 @ example . JP 他 に ご 不明 な 点 は")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["山田", "@", "example", "JP"])
+
+    def test_email_span_is_bounded_without_tld(self):
+        t = toks("アドレス は 、 山田 @ example . 他 に ご 不明 な 点 は ございます か")
+        m = masked_words(t, detect_m2(t))
+        self.assertEqual(len(m) - m.index("@") - 1, 5)
+        self.assertNotIn("ございます", m)
+
+    def test_honorific_go_does_not_end_a_run(self):
+        t = toks("生年月日 は 1964年 10月 25日 ご/ご 本人 様 の 確認")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["1964年", "10月", "25日"])
+
+    def test_kana_last_digit_kept(self):
+        # 「7813」を「781」＋「さん」と認識：末尾のかなの数字も番号の一部
+        t = toks("番号 は 0 8 0 2 8 0 0 781/ななひゃくはちじゅういち さん です")
+        self.assertIn("さん", masked_words(t, detect_m2(t)))
+
+    def test_name_rule_skips_the_next_sentence(self):
+        # 顧客の答えは認識されなかった：「確認」は名前ではない
+        t = toks("お 名前 と 生年月日 を お願い いたします 。 確認 が 取れ ました")
+        self.assertEqual(detect_m2(t), set())
+
+    def test_name_rule_needs_the_question_nearby(self):
+        t = toks("お 名前 と ご 住所 と お 電話 と メール と 年齢 と 職業 を 全部 確認 し ます 。 石川 です")
+        self.assertNotIn("石川", masked_words(t, detect_m2(t)))
+
+    def test_double_sama_masks_only_the_name(self):
+        t = toks("木村 様 様 の 確認")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["木村"])
+
+    def test_one_token_member_keyword_is_member_id(self):
+        # 「会員番号」を1トークンで書く認識器：それでも英字には会員番号の文脈が要る
+        t = toks("会員番号 は E F G です")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["E", "F", "G"])
+
+    def test_m3_grows_low_confidence_neighbours(self):
+        t = toks("会員番号 は 人@0.5 9 4 3 3 1 8 4 です")
+        self.assertNotIn(2, detect_m2(t))
+        self.assertIn(2, detect_m3(t, theta=0.7))
+
+    def test_m3_ignores_confident_tokens(self):
+        t = toks("会員番号 は 人 9 4 3 3 1 8 4 です")
+        self.assertEqual(detect_m3(t), detect_m2(t))
+
+
+class Scoring(unittest.TestCase):
+    def test_m2ns_ignores_spoken_digits(self):
+        t = toks("番号 は ご/ご ろく/ろく なな/なな です")  # 数字は読みにだけある
+        self.assertEqual(masked_words(t, METHODS["M2"](t)), ["ご", "ろく", "なな"])
+        self.assertEqual(METHODS["M2ns"](t), set())
+
+    def test_m2ns_does_not_extend_runs_with_spoken_digits(self):
+        # 書かれた連なりの中で「9」を 区/く と誤認識：数字だとわかるのは `spoken` だけ
+        t = toks("番号 は 5 1 1 区/く の 2 5")
+        self.assertIn("区", masked_words(t, METHODS["M2"](t)))
+        self.assertNotIn("区", masked_words(t, METHODS["M2ns"](t)))
+        self.assertEqual(masked_words(t, METHODS["M2ns"](t)), ["5", "1", "1", "2", "5"])
+
+class SyncLimit(unittest.TestCase):
+    def test_oversized_file_rejected_before_request(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            big = Path(tmp) / "big.wav"
+            with big.open("wb") as f:
+                f.truncate(SYNC_MAX_BYTES + 1)
+            with self.assertRaises(ValueError):
+                check_size(big)
+
+
+class Scripts(unittest.TestCase):
+    def test_run_asr_meta_path_accepts_relative_wav_dir(self):
+        import os
+        root = Path(__file__).resolve().parent.parent
+        sys.path.insert(0, str(root / "scripts"))
+        import run_asr
+        relative = Path(os.path.relpath(root / "out" / "masked" / "x.wav"))  # CLI で打ち込んだとおり
+        self.assertFalse(relative.is_absolute())
+        self.assertEqual(run_asr.rel(relative), "out/masked/x.wav")  # どの OS でも「/」
+
+
+class FailOpen(unittest.TestCase):
+    """以前は警告もなく漏れていた例。"""
+
+    def test_order_number_spares_only_its_own_number(self):
+        t = toks("注文番号 は 1 2 3 4 5 です 。 あと 連絡 先 は 0 9 0 1 2 3 4 5 6 7 8 です")
+        self.assertEqual(masked_words(t, detect_m2(t)), list("09012345678"))
+
+    def test_order_number_answered_in_the_next_turn(self):
+        # 「おわかりに」には読みだけの数字（に）があるが、番号に数えてはいけない
+        t = toks("ご 注文 番号 は おわかり に/に なり ます か 。 はい 。 0 9 6 - 2 4 3 8 です")
+        self.assertEqual(detect_m2(t), set())
+
+    def test_word_starting_like_a_unit_does_not_exclude(self):
+        for nxt in ("分かり", "回答", "件名"):
+            t = toks(f"電話番号 は 0 9 0 1 2 3 4 5 6 7 8 {nxt} ました")
+            self.assertEqual(masked_words(t, detect_m2(t)), list("09012345678"), nxt)
+
+    def test_unit_still_excludes(self):
+        t = toks("合計 1 2 3 4 円 です")
+        self.assertEqual(detect_m2(t), set())
+
+    def test_keyword_followed_by_no_still_announces(self):
+        self.assertEqual(pii_keywords(toks("お 電話番号 の 方 を お願い")), [1])
+        self.assertEqual(pii_keywords(toks("郵便番号 の 0 4 1")), [0])
+        self.assertEqual(pii_keywords(toks("カード の 変更 です")), [])
+
+
+class MultiDigitReadings(unittest.TestCase):
+    """読みが複数の数字になる誤認識の語（「至急/しきゅう」＝4 9）は、
+    伏せられもせず、漏れにも数えられていなかった。"""
+
+    def test_reading_splits_into_digits(self):
+        from piiguard.detect import reading_digits
+        self.assertEqual(reading_digits("しきゅう"), {"49"})
+        self.assertEqual(reading_digits("ごさん"), {"53"})
+        self.assertEqual(reading_digits("でんわ"), set())
+
+    def test_detector_masks_it_inside_a_run(self):
+        t = toks("電話番号 は 0 3 2 6 4 6 5 至急/しきゅう 1 です 。")
+        self.assertIn("至急", masked_words(t, detect_m2(t)))
+
+    def test_ablation_does_not_use_it(self):
+        t = toks("電話番号 は 0 3 2 6 4 6 5 至急/しきゅう 1 です 。")
+        self.assertNotIn("至急", masked_words(t, detect_m2(t, use_spoken=False)))
+
+    def test_alone_it_is_not_enough(self):
+        # 書かれた数字のない、読みだけの数字が2つ：ふつうの語（「至急ご対応」）
+        t = toks("至急/しきゅう ご 対応 し ます")
+        self.assertEqual(detect_m2(t), set())
+
+class DateAndOffset(unittest.TestCase):
+    """ありえない日付は日付として残さないこと。--offset dev が、本セットをそのエンジンで
+    認識していない条件でも動くこと。"""
+
+    def test_impossible_date_is_not_a_date(self):
+        # 尋ねられた直後に「83日 18月」と聞き違えた会員番号
+        t = toks("会員番号 を お願い いたします 。 映像 83日 18月 です")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["83日", "18月"])
+
+    def test_possible_date_still_excluded(self):
+        t = toks("会員番号 の 件 で 、 12月 31日 に お届け")
+        self.assertEqual(detect_m2(t), set())
+
+class KatakanaDigits(unittest.TestCase):
+    """E2E は聞き違えた数字の読みをカタカナで書き、ほかのかなとつなげる。
+    call_036（E2E、clean16）：070-3424-7359 →「マルナカ 霊園 。 サンシニオン の ナサンゴク」。"""
+    PHONE = {"text": "070-3424-7359", "value": "070-3424-7359"}
+
+    def test_digits_counted_from_a_part_of_the_word(self):
+        from piiguard.detect import katakana_digits
+        self.assertEqual(katakana_digits("サンシニオン"), 3)  # 3 4 2 ＋ オン
+        self.assertEqual(katakana_digits("ナサンゴク"), 3)    # ナ ＋ 3 5 9
+
+    def test_loanwords_with_one_digit_reading_are_not_digits(self):
+        from piiguard.detect import katakana_digits
+        for w in ("サンプル", "マルチ", "カード", "プラン", "カスタマーセンター", "マルナカ"):
+            self.assertEqual(katakana_digits(w), 0, w)
+
+    def test_e2e_phone_number_is_masked(self):
+        t = toks("番号 を お願い いたし ます 。 マルナカ 霊園 。 サンシニオン/_ の ナサンゴク/_ です 。")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["サンシニオン", "の", "ナサンゴク"])
+        self.assertEqual(masked_words(t, METHODS["M2ns"](t)), ["サンシニオン", "の", "ナサンゴク"])
+
+class E2ESpans(unittest.TestCase):
+    """E2E は読み上げた住所や1文字ずつ言ったメールの途中に自信のある「。」を入れ、
+    電話番号の「090」を「マルクレ」と書く（E2E の clean16 の認識結果から）。"""
+
+    def test_period_inside_an_address_does_not_end_it(self):
+        t = toks("新しい 住所 は 大阪 府 。 大阪 市 、 帰宅 、 天満 1 - 11 - 5 です 。 かしこまり まし た 。")
+        self.assertEqual(masked_words(t, detect_m2(t)),
+                         ["大阪", "府", "大阪", "市", "帰宅", "天満", "1", "-", "11", "-", "5"])
+        # 1語後の地名でも続いているとみなす（「。 大名 。 1 丁目」）
+        t = toks("住所 は 福岡 市 中央 区 。 大名 。 1 丁目 18 番 12 号 です 。")
+        self.assertIn("大名", masked_words(t, detect_m2(t)))
+
+    def test_period_before_the_next_sentence_ends_an_address(self):
+        t = toks("住所 は 大阪 府 大阪 市 。 かしこまり まし た 。 では 明日 発送 し ます")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["大阪", "府", "大阪", "市"])
+
+    def test_period_inside_a_spelled_email_does_not_end_it(self):
+        t = toks("メールアドレス は T 、 A 、 N 、 A 。 K 。 ええ 。 M A @ example . jp です 。 他 に")
+        got = masked_words(t, detect_m2(t))
+        for w in ("K", "ええ", "M"):
+            self.assertIn(w, got)
+        self.assertNotIn("他", got)
+
+    def test_period_then_a_reply_ends_an_email(self):
+        t = toks("メールアドレス は M A 。 他 に ご 不明 な 点 は")
+        self.assertEqual(masked_words(t, detect_m2(t)), ["M", "A"])
+
+    def test_two_digit_katakana_word_leading_a_number(self):
+        t = toks("復唱 いたし ます 。 マルクレ/_ の 6 0 8 2 2 7 5 1 で よろしい")
+        self.assertEqual(masked_words(t, detect_m2(t))[:2], ["マルクレ", "の"])
+        # 単独か、数字でないものの前なら語（「サンクル」＝サンプル）
+        t = toks("サンクル/_ 通販 で ござい ます 。 マルクレ/_ です")
+        self.assertEqual(masked_words(t, detect_m2(t)), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
