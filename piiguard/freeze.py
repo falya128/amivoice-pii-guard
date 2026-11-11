@@ -10,8 +10,10 @@ import json
 
 from .paths import ROOT
 
-# 何を伏せるか（detect、tokens）と、どの通話をルールの開発に使ったか（paths.DEV_IDS）
-RULE_FILES = ("piiguard/detect.py", "piiguard/tokens.py", "piiguard/paths.py")
+# 何を伏せるか（detect、tokens）、どう採点するか（evaluate と採点のスクリプト。自動の判定で
+# 読めない漏れは review.py で人が確かめる）、どの通話をルールの開発に使ったか（paths.DEV_IDS）
+RULE_FILES = ("piiguard/detect.py", "piiguard/evaluate.py", "piiguard/tokens.py",
+              "piiguard/paths.py", "scripts/evaluate.py", "scripts/review.py")
 FREEZE_FILE = ROOT / "rules_freeze.json"
 
 

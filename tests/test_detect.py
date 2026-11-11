@@ -13,6 +13,7 @@ from pathlib import Path
 from piiguard.amivoice import SYNC_MAX_BYTES, check_size
 from piiguard.detect import (METHODS, detect_m0, detect_m1, detect_m2, detect_m3, pii_keywords,
                              unmasked_contexts)
+from piiguard.evaluate import assign, is_informative, leaked_spans, mcnemar_exact, wilson
 from piiguard.tokens import Token, render
 
 DIGIT_KANA = {"0": "ぜろ", "1": "いち", "2": "に", "3": "さん", "4": "よん", "5": "ご",
@@ -202,7 +203,29 @@ class TokenMethod(unittest.TestCase):
         self.assertEqual(detect_m3(t), detect_m2(t))
 
 
+class Informative(unittest.TestCase):
+    SEG = {"text": "昭和41年10月9日", "value": "1966-10-09", "alts": ["10月9日"]}
+
+    def test_era_or_year_alone_is_not_a_leak(self):
+        for w in ("昭和", "年"):
+            self.assertFalse(is_informative(toks(w)[0], self.SEG), w)
+
+    def test_digits_are_a_leak(self):
+        self.assertTrue(is_informative(toks("41年")[0], self.SEG))
+
+    def test_kana_name_in_email_is_a_leak_with_alts(self):
+        seg = {"text": "yamada.taro@example.com", "value": "yamada.taro@example.com",
+               "alts": ["山田", "太郎", "ヤマダ", "タロウ"]}
+        self.assertTrue(is_informative(toks("ヤマダ")[0], seg))
+
+
 class Scoring(unittest.TestCase):
+    def test_wilson_interval(self):
+        lo, hi = wilson(11, 253)
+        self.assertAlmostEqual(lo, 0.0244, places=3)
+        self.assertAlmostEqual(hi, 0.0761, places=3)
+        self.assertEqual(wilson(0, 10)[0], 0.0)
+
     def test_m2ns_ignores_spoken_digits(self):
         t = toks("番号 は ご/ご ろく/ろく なな/なな です")  # 数字は読みにだけある
         self.assertEqual(masked_words(t, METHODS["M2"](t)), ["ご", "ろく", "なな"])
@@ -214,6 +237,19 @@ class Scoring(unittest.TestCase):
         self.assertIn("区", masked_words(t, METHODS["M2"](t)))
         self.assertNotIn("区", masked_words(t, METHODS["M2ns"](t)))
         self.assertEqual(masked_words(t, METHODS["M2ns"](t)), ["5", "1", "1", "2", "5"])
+
+    def test_leaked_spans_and_mcnemar(self):
+        t = toks("番号 は 0 9 0 です")
+        segs = [{"kind": "text", "text": "番号は", "start_ms": 0, "end_ms": 200},
+                {"kind": "pii", "type": "phone", "text": "090", "value": "090", "start_ms": 200, "end_ms": 500},
+                {"kind": "text", "text": "です", "start_ms": 500, "end_ms": 600}]
+        seg_of = assign(t, segs, 0)
+        self.assertEqual(leaked_spans(t, segs, seg_of, set()), {1})
+        self.assertEqual(leaked_spans(t, segs, seg_of, {2, 3, 4}), set())
+        self.assertEqual(mcnemar_exact(0, 0), 1.0)
+        self.assertAlmostEqual(mcnemar_exact(11, 0), 2 / 2 ** 11)
+        self.assertAlmostEqual(mcnemar_exact(2, 0), 0.5)
+
 
 class SyncLimit(unittest.TestCase):
     def test_oversized_file_rejected_before_request(self):
@@ -263,6 +299,132 @@ class FailOpen(unittest.TestCase):
         self.assertEqual(pii_keywords(toks("カード の 変更 です")), [])
 
 
+class EngineFairScoring(unittest.TestCase):
+    """読みだけが数字のトークンが漏らすのはその数字だけで、use_spoken=False のときは
+    E2E から見える根拠だけを数える。"""
+    PHONE = {"text": "080-2800-7813", "value": "08028007813", "alts": []}
+    SPANS = [{"kind": "pii", "type": "phone", "text": "0686990557", "value": "0686990557",
+              "start_ms": 0, "end_ms": 900}]
+
+    def test_reading_counts_when_the_digit_is_in_the_value(self):
+        self.assertTrue(is_informative(toks("区/く")[0], {"text": "S8994009", "value": "S8994009"}))
+        self.assertTrue(is_informative(toks("さん")[0], self.PHONE))
+
+    def test_particle_reading_a_digit_not_in_the_value(self):
+        self.assertFalse(is_informative(toks("に")[0], self.SPANS[0]))
+
+    def test_written_only_ignores_spoken(self):
+        seg = {"text": "S8994009", "value": "S8994009"}
+        self.assertFalse(is_informative(toks("区/く")[0], seg, use_spoken=False))
+        self.assertTrue(is_informative(toks("さん")[0], self.PHONE, use_spoken=False))  # かなそのもの
+
+
+def e2e(w: str) -> Token:
+    """E2E のトークン（`spoken` がない）。"""
+    return Token(0, w, None, 1.0, 0, 90)
+
+
+class JudgeReadsMoreThanTheDetector(unittest.TestCase):
+    """判定は検出器が読めないものも読む：検出器の見落としが、判定の見落としにならないように
+    （本セットで見つかったもの）。"""
+    NAME = {"type": "name", "text": "前田真由美", "value": "前田真由美",
+            "alts": ["前田", "マエダ", "マユミ", "マエダマユミ"]}
+    PHONE0 = {"text": "090-1470-9713", "value": "09014709713", "alts": []}
+    CARD = {"text": "5119 2511 5447 5848", "value": "5119251154475848", "alts": []}
+    MEMBER_K = {"text": "K1858552", "value": "K1858552", "alts": ["1858552"]}
+    MEMBER_E = {"text": "E6060059", "value": "E6060059", "alts": ["6060059"]}
+
+    def test_word_that_contains_part_of_the_value(self):
+        self.assertTrue(is_informative(toks("前田大/まえだひろし")[0], self.NAME))  # 名字の「前田」
+        seg = {"type": "name", "text": "前田恵", "value": "前田恵", "alts": ["前田", "マエダ", "メグミ", "マエダメグミ"]}
+        self.assertTrue(is_informative(e2e("マイダメグミ"), seg, use_spoken=False))
+
+    def test_given_name_kanji_is_part_of_the_value(self):
+        seg = {"type": "name", "text": "清水花子", "value": "清水花子", "alts": ["清水", "シミズ", "ハナコ", "シミズハナコ"]}
+        self.assertTrue(is_informative(e2e("花子さん"), seg, use_spoken=False))
+        # 別の字で書いた名前は読みがないと見えない：scripts/review.py で人が確かめる
+        self.assertFalse(is_informative(e2e("華子"), seg, use_spoken=False))
+
+    def test_single_katakana_digit(self):
+        self.assertTrue(is_informative(e2e("レイ"), self.PHONE0, use_spoken=False))
+        self.assertTrue(is_informative(e2e("マル"), self.PHONE0, use_spoken=False))
+        self.assertFalse(is_informative(e2e("レイ"), self.CARD, use_spoken=False))  # 0 を含まない
+
+    def test_readings_the_detector_does_not_know(self):
+        self.assertTrue(is_informative(toks("合志/ごうし")[0], self.CARD))   # 5 4
+        self.assertTrue(is_informative(toks("久野/くの")[0], {"text": "5349 0814", "value": "53490814"}))  # 9 の
+        self.assertFalse(is_informative(toks("合志/ごうし")[0], self.CARD, use_spoken=False))
+
+    def test_letter_readings(self):
+        self.assertTrue(is_informative(toks("慶野/けいの")[0], self.MEMBER_K))
+        self.assertFalse(is_informative(toks("慶野/けいの")[0], self.MEMBER_E))
+        self.assertTrue(is_informative(toks("いい")[0], self.MEMBER_E, use_spoken=False))
+        self.assertFalse(is_informative(toks("いい")[0], self.MEMBER_K, use_spoken=False))
+        # 伸ばす音を母音で書いたもの、「ー」の落ちたもの（本セット：E2E の「ええ」、Hybrid の「ある」）
+        email = {"type": "email", "text": "maeda@example.jp", "value": "maeda@example.jp", "alts": []}
+        self.assertTrue(is_informative(e2e("ええ"), email, use_spoken=False))  # maeda の A
+        member_r = {"text": "R1814331", "value": "R1814331", "alts": []}
+        self.assertTrue(is_informative(toks("ある/ある")[0], member_r))
+        self.assertFalse(is_informative(toks("ある/ある")[0], self.MEMBER_K))
+
+    def test_email_domain_is_not_a_leak(self):
+        """ドメインは個人を明かさない：「@」の前に現れない英字だけの語は数えない。"""
+        seg = {"type": "email", "text": "tanaka.mayumi81@example.jp", "value": "tanaka.mayumi81@example.jp",
+               "alts": ["田中", "タナカ"]}
+        for w in ("example", "JP", "example.jp"):
+            self.assertFalse(is_informative(e2e(w), seg, use_spoken=False), w)
+        self.assertFalse(is_informative(e2e("ジェーピー"), seg, use_spoken=False))  # 読みもドメインなら数えない
+        for w in ("tanaka", "M", "81", "@", "TANAKA.MAYUMI81@EXAMPLE.JP"):
+            self.assertTrue(is_informative(e2e(w), seg, use_spoken=False), w)
+        # 「@」の前にも現れる英字は数える（maeda の A・E は example にもある）
+        seg2 = {"type": "email", "text": "maeda@example.jp", "value": "maeda@example.jp", "alts": []}
+        self.assertTrue(is_informative(e2e("E"), seg2, use_spoken=False))
+        # 1文字の英字はドメインの区切りではないので、ドメインの文字と同じでも外さない
+        self.assertTrue(is_informative(e2e("P"), seg, use_spoken=False))
+        seg3 = {"type": "email", "text": "kimura@example.co.jp", "value": "kimura@example.co.jp", "alts": []}
+        for w in ("CO", "co.jp", "EXAMPLE.CO.JP"):
+            self.assertFalse(is_informative(e2e(w), seg3, use_spoken=False), w)
+        self.assertTrue(is_informative(e2e("EXAMPLEJ"), seg3, use_spoken=False))  # 区切りの途中まで
+
+
+class Review(unittest.TestCase):
+    def test_sheet_round_trip(self):
+        """候補を書き出し、書き込んだ判定を残したまま書き出し直せること。"""
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import review
+        rows, n_pii, n_auto, n_unrec, n_calls = review.candidates("a2-ja-general", "calls", "clean16", "M2",
+                                                                  0.7)
+        self.assertEqual(n_calls, 48)
+        self.assertGreater(len(rows), 0)
+        self.assertTrue(all(r["漏れ"] == "" for r in rows))
+        self.assertLessEqual(n_auto + len(rows), n_pii)
+
+    def test_fillers_are_not_candidates(self):
+        """言いよどみ・助詞だけが残った区間は候補にしない。カタカナで書かれたもの（E2E の「ア」）も。"""
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import review
+        for w in ("ア", "あ", "エート", "の", "違い", "すみません"):
+            self.assertTrue(review.never_informative(w), w)
+        for w in ("例", "桜", "マル", "レイ", "コム"):
+            self.assertFalse(review.never_informative(w), w)
+
+    def test_ask_records_answers_and_stops(self):
+        """--ask：不正な入力は聞き直し、s は飛ばし、q でやめる。答えるたびに保存する。"""
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import contextlib
+        import io
+        import review
+        rows = [{c: "" for c in review.COLUMNS} for _ in range(4)]
+        rows[0]["漏れ"] = "0"  # 判定済みは聞かない
+        answers = iter(["x", "1", "例は0と読める", "s", "q"])
+        saved = []
+        with contextlib.redirect_stdout(io.StringIO()):
+            review.ask(rows, lambda: saved.append([r["漏れ"] for r in rows]), read=lambda _: next(answers))
+        self.assertEqual([r["漏れ"] for r in rows], ["0", "1", "", ""])
+        self.assertEqual(rows[1]["メモ"], "例は0と読める")
+        self.assertEqual(saved, [["0", "1", "", ""]])
+
+
 class Freeze(unittest.TestCase):
     def test_status_reports_changes(self):
         from piiguard import freeze
@@ -304,6 +466,19 @@ class MultiDigitReadings(unittest.TestCase):
         t = toks("至急/しきゅう ご 対応 し ます")
         self.assertEqual(detect_m2(t), set())
 
+    def test_evaluator_counts_it_when_the_digits_are_in_the_value(self):
+        seg = {"text": "03-2646-5491", "value": "03-2646-5491", "alts": []}
+        self.assertTrue(is_informative(toks("至急/しきゅう")[0], seg))
+        self.assertFalse(is_informative(toks("至急/しきゅう")[0], {"text": "090-1111-2222", "value": "", "alts": []}))
+        # written だけの判定（E2E と同じ条件）では `spoken` を読まない
+        self.assertFalse(is_informative(toks("至急/しきゅう")[0], seg, use_spoken=False))
+
+    def test_evaluator_counts_a_homophone_of_the_name(self):
+        seg = {"text": "佐藤", "value": "佐藤", "alts": ["サトウ"]}
+        self.assertTrue(is_informative(toks("砂糖/さとう")[0], seg))
+        self.assertFalse(is_informative(toks("確認/かくにん")[0], seg))
+
+
 class DateAndOffset(unittest.TestCase):
     """ありえない日付は日付として残さないこと。--offset dev が、本セットをそのエンジンで
     認識していない条件でも動くこと。"""
@@ -336,6 +511,14 @@ class KatakanaDigits(unittest.TestCase):
         t = toks("番号 を お願い いたし ます 。 マルナカ 霊園 。 サンシニオン/_ の ナサンゴク/_ です 。")
         self.assertEqual(masked_words(t, detect_m2(t)), ["サンシニオン", "の", "ナサンゴク"])
         self.assertEqual(masked_words(t, METHODS["M2ns"](t)), ["サンシニオン", "の", "ナサンゴク"])
+
+    def test_evaluator_counts_it_from_written_alone(self):
+        for w in ("サンシニオン", "ナサンゴク"):
+            self.assertTrue(is_informative(toks(w + "/_")[0], self.PHONE, use_spoken=False), w)
+        # 値にない数字や、1桁だけのものは漏れではない
+        self.assertFalse(is_informative(toks("サンシニオン/_")[0], {"text": "090-1111-5555"}, use_spoken=False))
+        self.assertFalse(is_informative(toks("サンプル/_")[0], self.PHONE, use_spoken=False))
+
 
 class E2ESpans(unittest.TestCase):
     """E2E は読み上げた住所や1文字ずつ言ったメールの途中に自信のある「。」を入れ、
