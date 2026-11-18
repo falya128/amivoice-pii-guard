@@ -1,0 +1,14 @@
+{
+ "hashes": {
+  "piiguard/detect.py": "760040bb71252819724c1dfcc44cfb253dacab19cd617d500b74c57e55d2c79b",
+  "piiguard/mask_audio.py": "1c8dfff05883a89a3473bbf7e6e246fb597e3312178c0fbadf54249094424d57",
+  "piiguard/evaluate.py": "10a21e7e27864d284e86fbf0b84556bfe00fcd375d96b78c8e1e415941c19439",
+  "piiguard/tokens.py": "4c7d518980fd1e4e63e892ad3dabebf275ddbe2c97639350c177dd4c59a10556",
+  "piiguard/paths.py": "927316bdc7d41f5a5de54f9fbb4da3bf4b57329170ddf0b2e8891f4d4da08a92",
+  "piiguard/audio.py": "d5498c28716b47659a4d322e2e92eea44367d05c298e008ebb23f69d267930cd",
+  "scripts/evaluate.py": "aaf757da2522b49b5a078f85c3b0adb6c5737e37d47a2cc2765e9cb2af863e18",
+  "scripts/mask_audio.py": "840d2d04e8ddbaf7e0f940e8156683b7a926d3cc20f4c34134e002e067d02dff",
+  "scripts/residual.py": "9a12d06afb28382b4e1a348f62b9002773909c34dc94bcd9db2d589079b03193",
+  "scripts/review.py": "3b333c794a0ea9a94d6364bffb8c252e1f6bd46203fce1f18c7a62e217305b3d"
+ }
+}
