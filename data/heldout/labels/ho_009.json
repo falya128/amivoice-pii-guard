@@ -1,0 +1,301 @@
+{
+ "id": "ho_009",
+ "scenario": "address_change",
+ "backend": "voicevox",
+ "voices": {
+  "op": {
+   "backend": "voicevox",
+   "name": "雨晴はう",
+   "style": "ノーマル",
+   "style_id": 10,
+   "speed": 1.09,
+   "intonation": 1.05,
+   "pitch": 0.005
+  },
+  "cust": {
+   "backend": "voicevox",
+   "name": "冥鳴ひまり",
+   "style": "ノーマル",
+   "style_id": 14,
+   "speed": 1.12,
+   "intonation": 1.27,
+   "pitch": -0.029
+  }
+ },
+ "tts": {
+  "voicevox_version": "0.26.1"
+ },
+ "sha256": "89335a3cfa44afd6e830810345c41355cef16b482c173e8c646c913a08827463",
+ "duration_ms": 68016,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お待たせいたしました。サンプル通販、担当の者です。",
+   "start_ms": 300,
+   "end_ms": 4030
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "あの、引っ越しの手続きのことで電話したんですが。",
+   "start_ms": 4640,
+   "end_ms": 7680
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "お客様番号を頂戴してもよろしいでしょうか。",
+   "start_ms": 8227,
+   "end_ms": 11067
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "えーと、",
+   "start_ms": 11509,
+   "end_ms": 11909
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "K2136500",
+   "start_ms": 12028,
+   "end_ms": 16928,
+   "type": "member_id",
+   "value": "K2136500",
+   "alts": [
+    "K1236500",
+    "2136500"
+   ],
+   "style": "correction"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "なんですけど。",
+   "start_ms": 17047,
+   "end_ms": 17797
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "お名前をフルネームでお願いします。",
+   "start_ms": 18377,
+   "end_ms": 20327
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "前田翔太",
+   "start_ms": 20698,
+   "end_ms": 21808,
+   "type": "name",
+   "value": "前田翔太",
+   "alts": [
+    "前田",
+    "マエダ",
+    "ショウタ",
+    "マエダショウタ"
+   ],
+   "style": "full"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "といいます。",
+   "start_ms": 21907,
+   "end_ms": 22407
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "念のため、お生まれの年月日をお願いします。",
+   "start_ms": 23022,
+   "end_ms": 26002
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "昭和43年4月19日",
+   "start_ms": 26439,
+   "end_ms": 28559,
+   "type": "birth",
+   "value": "1968-04-19",
+   "alts": [
+    "4月19日"
+   ],
+   "style": "wareki"
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 28641,
+   "end_ms": 28911
+  },
+  {
+   "turn": 8,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。確認できました。",
+   "start_ms": 29459,
+   "end_ms": 32009
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "お届け先を、",
+   "start_ms": 32429,
+   "end_ms": 33239
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "福岡県福岡市中央区大名4丁目24番17号 サンライズ中央308号室",
+   "start_ms": 33397,
+   "end_ms": 41747,
+   "type": "address",
+   "value": "福岡県福岡市中央区大名4-24-17 サンライズ中央308",
+   "alts": [
+    "4-24-17"
+   ],
+   "style": "banchi"
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 41851,
+   "end_ms": 42121
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "text",
+   "text": "携帯のほうも変わられましたか。",
+   "start_ms": 42894,
+   "end_ms": 44704
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、こっちに、",
+   "start_ms": 45170,
+   "end_ms": 46270
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "03-7087-0910",
+   "start_ms": 46316,
+   "end_ms": 50626,
+   "type": "phone",
+   "value": "0370870910",
+   "alts": [],
+   "style": "filler"
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "text",
+   "text": "なんですけど。",
+   "start_ms": 50718,
+   "end_ms": 51468
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "pii",
+   "text": "03-7087-0910",
+   "start_ms": 52018,
+   "end_ms": 55498,
+   "type": "phone",
+   "value": "0370870910",
+   "alts": [],
+   "style": "kana"
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "で間違いございませんか。",
+   "start_ms": 55567,
+   "end_ms": 57077
+  },
+  {
+   "turn": 13,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい。",
+   "start_ms": 57434,
+   "end_ms": 57694
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "手続きは",
+   "start_ms": 58362,
+   "end_ms": 59092
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "5営業日",
+   "start_ms": 59206,
+   "end_ms": 59946,
+   "type": "count"
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほどかかります。",
+   "start_ms": 60042,
+   "end_ms": 60772
+  },
+  {
+   "turn": 15,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにご不明な点はございますか。",
+   "start_ms": 61424,
+   "end_ms": 63514
+  },
+  {
+   "turn": 16,
+   "spk": "cust",
+   "kind": "text",
+   "text": "いえ、以上です。",
+   "start_ms": 64092,
+   "end_ms": 65262
+  },
+  {
+   "turn": 17,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 65736,
+   "end_ms": 67516
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "id": "ho_005",
+ "scenario": "address_change",
+ "backend": "voicevox",
+ "voices": {
+  "op": {
+   "backend": "voicevox",
+   "name": "剣崎雌雄",
+   "style": "ノーマル",
+   "style_id": 21,
+   "speed": 1.06,
+   "intonation": 1.09,
+   "pitch": 0.005
+  },
+  "cust": {
+   "backend": "voicevox",
+   "name": "玄野武宏",
+   "style": "ノーマル",
+   "style_id": 11,
+   "speed": 0.95,
+   "intonation": 1.03,
+   "pitch": 0.002
+  }
+ },
+ "tts": {
+  "voicevox_version": "0.26.1"
+ },
+ "sha256": "34b943010b4e5233e15c116bfd3a7299f0a71d9d081ba9a71422a2a1dd239510",
+ "duration_ms": 66721,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お待たせいたしました。サンプル通販、担当の者です。",
+   "start_ms": 300,
+   "end_ms": 4010
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "えっと、引っ越しの手続きのことで電話したんですが。",
+   "start_ms": 4598,
+   "end_ms": 7808
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご登録のIDを、お手元にございましたらお願いします。",
+   "start_ms": 8270,
+   "end_ms": 11980
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "あの、",
+   "start_ms": 12449,
+   "end_ms": 12759
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "N2120342",
+   "start_ms": 12889,
+   "end_ms": 16629,
+   "type": "member_id",
+   "value": "N2120342",
+   "alts": [
+    "2120342"
+   ],
+   "style": "filler"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "になります。",
+   "start_ms": 16700,
+   "end_ms": 17210
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "お名前をフルネームでお願いします。",
+   "start_ms": 17932,
+   "end_ms": 19852
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、",
+   "start_ms": 20519,
+   "end_ms": 20769
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "石川さくら",
+   "start_ms": 20872,
+   "end_ms": 22182,
+   "type": "name",
+   "value": "石川さくら",
+   "alts": [
+    "石川",
+    "イシカワ",
+    "サクラ",
+    "イシカワサクラ"
+   ],
+   "style": "full"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 22269,
+   "end_ms": 22519
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "お誕生日を教えていただけますか。",
+   "start_ms": 23001,
+   "end_ms": 24941
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "1971年2月24日",
+   "start_ms": 25494,
+   "end_ms": 28134,
+   "type": "birth",
+   "value": "1971-02-24",
+   "alts": [
+    "2月24日"
+   ],
+   "style": "seireki"
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 28244,
+   "end_ms": 28494
+  },
+  {
+   "turn": 8,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。確認できました。",
+   "start_ms": 29263,
+   "end_ms": 31833
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "引っ越しまして、今度のところは、",
+   "start_ms": 32438,
+   "end_ms": 34518
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "千葉県船橋市本町1の28の12 コーポ若葉109号室",
+   "start_ms": 34609,
+   "end_ms": 41719,
+   "type": "address",
+   "value": "千葉県船橋市本町1-28-12 コーポ若葉109",
+   "alts": [
+    "1-28-12"
+   ],
+   "style": "no"
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "でお願いします。",
+   "start_ms": 41864,
+   "end_ms": 42704
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご連絡先にお変わりはございませんか。",
+   "start_ms": 43212,
+   "end_ms": 45452
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "text",
+   "text": "それも変わって、",
+   "start_ms": 45816,
+   "end_ms": 46666
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "090-4681-4682",
+   "start_ms": 46770,
+   "end_ms": 50290,
+   "type": "phone",
+   "value": "09046814682",
+   "alts": [],
+   "style": "digits"
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "text",
+   "text": "なんですけど。",
+   "start_ms": 50356,
+   "end_ms": 51056
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "pii",
+   "text": "090-4681-4682",
+   "start_ms": 51731,
+   "end_ms": 55721,
+   "type": "phone",
+   "value": "09046814682",
+   "alts": [],
+   "style": "kana"
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "で間違いございませんか。",
+   "start_ms": 55792,
+   "end_ms": 57182
+  },
+  {
+   "turn": 13,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい。",
+   "start_ms": 57689,
+   "end_ms": 57939
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "手続きは",
+   "start_ms": 58350,
+   "end_ms": 59000
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "5営業日",
+   "start_ms": 59150,
+   "end_ms": 59850,
+   "type": "count"
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほどかかります。",
+   "start_ms": 59929,
+   "end_ms": 60629
+  },
+  {
+   "turn": 15,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにご不明な点はございますか。",
+   "start_ms": 61133,
+   "end_ms": 63013
+  },
+  {
+   "turn": 16,
+   "spk": "cust",
+   "kind": "text",
+   "text": "大丈夫です。",
+   "start_ms": 63499,
+   "end_ms": 64179
+  },
+  {
+   "turn": 17,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 64611,
+   "end_ms": 66221
+  }
+ ]
+}

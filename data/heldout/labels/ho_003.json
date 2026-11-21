@@ -1,0 +1,298 @@
+{
+ "id": "ho_003",
+ "scenario": "delivery",
+ "backend": "voicevox",
+ "voices": {
+  "op": {
+   "backend": "voicevox",
+   "name": "玄野武宏",
+   "style": "ノーマル",
+   "style_id": 11,
+   "speed": 1.09,
+   "intonation": 0.99,
+   "pitch": -0.023
+  },
+  "cust": {
+   "backend": "voicevox",
+   "name": "麒ヶ島宗麟",
+   "style": "ノーマル",
+   "style_id": 53,
+   "speed": 1.13,
+   "intonation": 0.95,
+   "pitch": 0.014
+  }
+ },
+ "tts": {
+  "voicevox_version": "0.26.1"
+ },
+ "sha256": "26b1f50807f9484cf7757c40369cbe9ff2d7b9947c494503cdac45dbe20c99ad",
+ "duration_ms": 64721,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございます。サンプル通販でございます。",
+   "start_ms": 300,
+   "end_ms": 3490
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "もしもし、",
+   "start_ms": 4269,
+   "end_ms": 4859
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "高橋",
+   "start_ms": 4915,
+   "end_ms": 5465,
+   "type": "name",
+   "value": "高橋",
+   "alts": [
+    "タカハシ"
+   ],
+   "style": "surname"
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "と申しますが、注文した品物の配達のことでちょっと。",
+   "start_ms": 5530,
+   "end_ms": 8740
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご登録のIDを、お手元にございましたらお願いします。",
+   "start_ms": 9191,
+   "end_ms": 12481
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "ちょっと待ってください。えーと、",
+   "start_ms": 13247,
+   "end_ms": 15087
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "C6026194",
+   "start_ms": 15134,
+   "end_ms": 17804,
+   "type": "member_id",
+   "value": "C6026194",
+   "alts": [
+    "6026194"
+   ],
+   "style": "number"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です、はい。",
+   "start_ms": 17893,
+   "end_ms": 18853
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "生年月日もお願いいたします。",
+   "start_ms": 19466,
+   "end_ms": 20976
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "平成7年8月15日",
+   "start_ms": 21761,
+   "end_ms": 23591,
+   "type": "birth",
+   "value": "1995-08-15",
+   "alts": [
+    "8月15日"
+   ],
+   "style": "wareki"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "生まれです。",
+   "start_ms": 23688,
+   "end_ms": 24248
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "pii",
+   "text": "高橋真由美",
+   "start_ms": 24758,
+   "end_ms": 26048,
+   "type": "name",
+   "value": "高橋真由美",
+   "alts": [
+    "高橋",
+    "タカハシ",
+    "マユミ",
+    "タカハシマユミ"
+   ],
+   "style": "full"
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "様でいらっしゃいますね。確認がとれました。",
+   "start_ms": 26190,
+   "end_ms": 28580
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご注文番号はお分かりになりますか。",
+   "start_ms": 29131,
+   "end_ms": 31071
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、",
+   "start_ms": 31842,
+   "end_ms": 32222
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "nonpii",
+   "text": "2929-1521",
+   "start_ms": 32366,
+   "end_ms": 34406,
+   "type": "order_no"
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 34498,
+   "end_ms": 34808
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "text",
+   "text": "お調べします。",
+   "start_ms": 35252,
+   "end_ms": 35892
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "3点",
+   "start_ms": 36027,
+   "end_ms": 36437,
+   "type": "count"
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "text",
+   "text": "のうち、残りは",
+   "start_ms": 36579,
+   "end_ms": 37849
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "7月23日",
+   "start_ms": 37927,
+   "end_ms": 39117,
+   "type": "date"
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "text",
+   "text": "のお届けです。",
+   "start_ms": 39222,
+   "end_ms": 39862
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご連絡用のアドレスをお願いできますか。",
+   "start_ms": 40636,
+   "end_ms": 42696
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "text",
+   "text": "えーと、",
+   "start_ms": 43420,
+   "end_ms": 43930
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "takahashimayumi68@example.com",
+   "start_ms": 44036,
+   "end_ms": 58056,
+   "type": "email",
+   "value": "takahashimayumi68@example.com",
+   "alts": [],
+   "style": "spell"
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "text",
+   "text": "で。",
+   "start_ms": 58198,
+   "end_ms": 58468
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにご不明な点はございますか。",
+   "start_ms": 59193,
+   "end_ms": 60923
+  },
+  {
+   "turn": 13,
+   "spk": "cust",
+   "kind": "text",
+   "text": "大丈夫です。",
+   "start_ms": 61346,
+   "end_ms": 62096
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 62731,
+   "end_ms": 64221
+  }
+ ]
+}

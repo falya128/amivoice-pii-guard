@@ -1,0 +1,300 @@
+{
+ "id": "ho_011",
+ "scenario": "delivery",
+ "backend": "voicevox",
+ "voices": {
+  "op": {
+   "backend": "voicevox",
+   "name": "雀松朱司",
+   "style": "ノーマル",
+   "style_id": 52,
+   "speed": 1.03,
+   "intonation": 1.1,
+   "pitch": 0.025
+  },
+  "cust": {
+   "backend": "voicevox",
+   "name": "剣崎雌雄",
+   "style": "ノーマル",
+   "style_id": 21,
+   "speed": 1.15,
+   "intonation": 1.26,
+   "pitch": 0.003
+  }
+ },
+ "tts": {
+  "voicevox_version": "0.26.1"
+ },
+ "sha256": "71d817808370f0df6580b617aa5a174956a840dec9bd42281656d91d755a6db8",
+ "duration_ms": 58528,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございます。サンプル通販でございます。",
+   "start_ms": 300,
+   "end_ms": 3730
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "あの、注文した品物の配達のことで電話したんですが。",
+   "start_ms": 4245,
+   "end_ms": 7615
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご本人確認のため、会員番号をお願いできますか。",
+   "start_ms": 8125,
+   "end_ms": 11765
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、",
+   "start_ms": 12452,
+   "end_ms": 12802
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "D5432622",
+   "start_ms": 12878,
+   "end_ms": 14748,
+   "type": "member_id",
+   "value": "D5432622",
+   "alts": [
+    "5432622"
+   ],
+   "style": "kana"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "になります。",
+   "start_ms": 14891,
+   "end_ms": 15401
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご契約者様のお名前を伺えますか。",
+   "start_ms": 16058,
+   "end_ms": 18418
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、",
+   "start_ms": 19064,
+   "end_ms": 19414
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "清水健一",
+   "start_ms": 19507,
+   "end_ms": 20747,
+   "type": "name",
+   "value": "清水健一",
+   "alts": [
+    "清水",
+    "シミズ",
+    "ケンイチ",
+    "シミズケンイチ"
+   ],
+   "style": "full"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "といいます。",
+   "start_ms": 20846,
+   "end_ms": 21336
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "生年月日もお願いいたします。",
+   "start_ms": 21889,
+   "end_ms": 23729
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "1976年の2月5日",
+   "start_ms": 24132,
+   "end_ms": 26282,
+   "type": "birth",
+   "value": "1976-02-05",
+   "alts": [
+    "2月5日"
+   ],
+   "style": "short"
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 26367,
+   "end_ms": 26727
+  },
+  {
+   "turn": 8,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。確認できました。",
+   "start_ms": 27449,
+   "end_ms": 30029
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "text",
+   "text": "伝票の番号はお分かりになりますか。",
+   "start_ms": 30601,
+   "end_ms": 32871
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、",
+   "start_ms": 33442,
+   "end_ms": 33792
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "nonpii",
+   "text": "0447-9248",
+   "start_ms": 33906,
+   "end_ms": 35956,
+   "type": "order_no"
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "text",
+   "text": "になります。",
+   "start_ms": 36082,
+   "end_ms": 36592
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "お調べします。",
+   "start_ms": 37270,
+   "end_ms": 38150
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "3点",
+   "start_ms": 38298,
+   "end_ms": 38828,
+   "type": "count"
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "のうち、残りは",
+   "start_ms": 38929,
+   "end_ms": 40389
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "10月4日",
+   "start_ms": 40493,
+   "end_ms": 41453,
+   "type": "date"
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "のお届けです。",
+   "start_ms": 41494,
+   "end_ms": 42324
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "発送のお知らせはどちらにお送りしましょうか。",
+   "start_ms": 42844,
+   "end_ms": 45454
+  },
+  {
+   "turn": 13,
+   "spk": "cust",
+   "kind": "text",
+   "text": "えーと、",
+   "start_ms": 46044,
+   "end_ms": 46494
+  },
+  {
+   "turn": 13,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "shimizukenichi@example.co.jp",
+   "start_ms": 46552,
+   "end_ms": 52732,
+   "type": "email",
+   "value": "shimizukenichi@example.co.jp",
+   "alts": [],
+   "style": "word"
+  },
+  {
+   "turn": 13,
+   "spk": "cust",
+   "kind": "text",
+   "text": "で。",
+   "start_ms": 52849,
+   "end_ms": 53019
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにございますか。",
+   "start_ms": 53542,
+   "end_ms": 54692
+  },
+  {
+   "turn": 15,
+   "spk": "cust",
+   "kind": "text",
+   "text": "大丈夫です。",
+   "start_ms": 55102,
+   "end_ms": 55822
+  },
+  {
+   "turn": 16,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 56338,
+   "end_ms": 58028
+  }
+ ]
+}

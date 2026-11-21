@@ -1,0 +1,261 @@
+{
+ "id": "ho_013",
+ "scenario": "address_change",
+ "backend": "voicevox",
+ "voices": {
+  "op": {
+   "backend": "voicevox",
+   "name": "No.7",
+   "style": "ノーマル",
+   "style_id": 29,
+   "speed": 1.08,
+   "intonation": 1.09,
+   "pitch": -0.016
+  },
+  "cust": {
+   "backend": "voicevox",
+   "name": "麒ヶ島宗麟",
+   "style": "ノーマル",
+   "style_id": 53,
+   "speed": 1.15,
+   "intonation": 1.25,
+   "pitch": 0.01
+  }
+ },
+ "tts": {
+  "voicevox_version": "0.26.1"
+ },
+ "sha256": "47ffe33e50d8235fdbd30acf560099c1c66732c24c91614856e7c0d33dfdb94d",
+ "duration_ms": 48414,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございます。サンプル通販でございます。",
+   "start_ms": 300,
+   "end_ms": 3490
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "もしもし、",
+   "start_ms": 3901,
+   "end_ms": 4510
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "橋本",
+   "start_ms": 4555,
+   "end_ms": 5125,
+   "type": "name",
+   "value": "橋本",
+   "alts": [
+    "ハシモト"
+   ],
+   "style": "surname"
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "と申しますが、住所の変更のことでちょっと。",
+   "start_ms": 5275,
+   "end_ms": 7835
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご登録のIDを、お手元にございましたらお願いします。",
+   "start_ms": 8521,
+   "end_ms": 12021
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "えーと、",
+   "start_ms": 12509,
+   "end_ms": 13019
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "B5564877",
+   "start_ms": 13060,
+   "end_ms": 16550,
+   "type": "member_id",
+   "value": "B5564877",
+   "alts": [
+    "5564877"
+   ],
+   "style": "filler"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 16608,
+   "end_ms": 16918
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "生年月日もお願いいたします。",
+   "start_ms": 17430,
+   "end_ms": 19100
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "平成4年8月17日",
+   "start_ms": 19483,
+   "end_ms": 21323,
+   "type": "birth",
+   "value": "1992-08-17",
+   "alts": [
+    "8月17日"
+   ],
+   "style": "wareki"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "生まれです。",
+   "start_ms": 21472,
+   "end_ms": 22042
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます。確認できました。",
+   "start_ms": 22731,
+   "end_ms": 25261
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "新しいのは、",
+   "start_ms": 25938,
+   "end_ms": 26718
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "千葉県船橋市本町1の8の3 メゾン桜306号室",
+   "start_ms": 26826,
+   "end_ms": 32106,
+   "type": "address",
+   "value": "千葉県船橋市本町1-8-3 メゾン桜306",
+   "alts": [
+    "1-8-3"
+   ],
+   "style": "no_kana"
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 32155,
+   "end_ms": 32465
+  },
+  {
+   "turn": 8,
+   "spk": "op",
+   "kind": "text",
+   "text": "携帯のほうも変わられましたか。",
+   "start_ms": 33081,
+   "end_ms": 34831
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、こっちに、",
+   "start_ms": 35625,
+   "end_ms": 36745
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "070-5700-0677",
+   "start_ms": 36837,
+   "end_ms": 39767,
+   "type": "phone",
+   "value": "07057000677",
+   "alts": [],
+   "style": "filler"
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 39921,
+   "end_ms": 40231
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "text",
+   "text": "手続きは",
+   "start_ms": 40755,
+   "end_ms": 41415
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "5営業日",
+   "start_ms": 41487,
+   "end_ms": 42197,
+   "type": "count"
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほどかかります。",
+   "start_ms": 42323,
+   "end_ms": 43013
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにございますか。",
+   "start_ms": 43559,
+   "end_ms": 44659
+  },
+  {
+   "turn": 12,
+   "spk": "cust",
+   "kind": "text",
+   "text": "大丈夫です。",
+   "start_ms": 45110,
+   "end_ms": 45840
+  },
+  {
+   "turn": 13,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 46354,
+   "end_ms": 47914
+  }
+ ]
+}

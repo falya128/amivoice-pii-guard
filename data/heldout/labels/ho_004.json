@@ -1,0 +1,303 @@
+{
+ "id": "ho_004",
+ "scenario": "plan",
+ "backend": "sapi",
+ "voices": {
+  "op": {
+   "backend": "sapi",
+   "name": "Microsoft Haruka",
+   "rate": 0
+  },
+  "cust": {
+   "backend": "sapi",
+   "name": "Microsoft Haruka",
+   "rate": -1
+  }
+ },
+ "tts": {
+  "os": "Windows-11-10.0.26300-SP0"
+ },
+ "sha256": "adf84541773eca0879976136ed9b150f95ac34d0d52d76ac89b43c9efb5495f8",
+ "duration_ms": 63675,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お待たせいたしました。サンプル通販、担当の者です。",
+   "start_ms": 300,
+   "end_ms": 4970
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "もしもし、",
+   "start_ms": 5520,
+   "end_ms": 6220
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "加藤",
+   "start_ms": 6324,
+   "end_ms": 6744,
+   "type": "name",
+   "value": "加藤",
+   "alts": [
+    "カトウ"
+   ],
+   "style": "surname"
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "と申しますが、今のプランのことでちょっと。",
+   "start_ms": 6888,
+   "end_ms": 10208
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご本人確認のため、会員番号をお願いできますか。",
+   "start_ms": 10601,
+   "end_ms": 14661
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "ちょっと待ってください。えーと、",
+   "start_ms": 15455,
+   "end_ms": 18375
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "N1510888",
+   "start_ms": 18438,
+   "end_ms": 22368,
+   "type": "member_id",
+   "value": "N1510888",
+   "alts": [
+    "1510888"
+   ],
+   "style": "number"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "なんですけど。",
+   "start_ms": 22463,
+   "end_ms": 23343
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "お誕生日を教えていただけますか。",
+   "start_ms": 23774,
+   "end_ms": 25904
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "えーと、",
+   "start_ms": 26612,
+   "end_ms": 27072
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "1990年8月10日",
+   "start_ms": 27148,
+   "end_ms": 29738,
+   "type": "birth",
+   "value": "1990-08-10",
+   "alts": [
+    "8月10日"
+   ],
+   "style": "seireki"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 29825,
+   "end_ms": 30345
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます、",
+   "start_ms": 30715,
+   "end_ms": 32055
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "pii",
+   "text": "加藤",
+   "start_ms": 32114,
+   "end_ms": 32514,
+   "type": "name",
+   "value": "加藤",
+   "alts": [
+    "カトウ"
+   ],
+   "style": "surname"
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "様。",
+   "start_ms": 32561,
+   "end_ms": 32911
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "text",
+   "text": "今のプランは月額",
+   "start_ms": 33675,
+   "end_ms": 35125
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "3,300円",
+   "start_ms": 35212,
+   "end_ms": 36452,
+   "type": "price"
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "text",
+   "text": "で、上のプランだと",
+   "start_ms": 36543,
+   "end_ms": 38153
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "980円",
+   "start_ms": 38221,
+   "end_ms": 39451,
+   "type": "price"
+  },
+  {
+   "turn": 7,
+   "spk": "op",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 39545,
+   "end_ms": 40015
+  },
+  {
+   "turn": 8,
+   "spk": "cust",
+   "kind": "text",
+   "text": "えっと、ちょっと考えたいので、あとで電話もらえますか。",
+   "start_ms": 40605,
+   "end_ms": 45275
+  },
+  {
+   "turn": 9,
+   "spk": "op",
+   "kind": "text",
+   "text": "折り返し先をお願いします。",
+   "start_ms": 45866,
+   "end_ms": 47596
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "text",
+   "text": "携帯で、",
+   "start_ms": 48168,
+   "end_ms": 48868
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "06-5867-7180",
+   "start_ms": 49006,
+   "end_ms": 52536,
+   "type": "phone",
+   "value": "0658677180",
+   "alts": [],
+   "style": "kana"
+  },
+  {
+   "turn": 10,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です、はい。",
+   "start_ms": 52625,
+   "end_ms": 53825
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "では、",
+   "start_ms": 54573,
+   "end_ms": 54903
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "1時ごろ",
+   "start_ms": 55028,
+   "end_ms": 55738,
+   "type": "time"
+  },
+  {
+   "turn": 11,
+   "spk": "op",
+   "kind": "text",
+   "text": "にお掛けします。",
+   "start_ms": 55820,
+   "end_ms": 56900
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにございますか。",
+   "start_ms": 57275,
+   "end_ms": 58445
+  },
+  {
+   "turn": 13,
+   "spk": "cust",
+   "kind": "text",
+   "text": "いえ、以上です。",
+   "start_ms": 59238,
+   "end_ms": 60628
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 61395,
+   "end_ms": 63175
+  }
+ ]
+}

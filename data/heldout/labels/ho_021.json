@@ -1,0 +1,330 @@
+{
+ "id": "ho_021",
+ "scenario": "address_change",
+ "backend": "voicevox",
+ "voices": {
+  "op": {
+   "backend": "voicevox",
+   "name": "東北イタコ",
+   "style": "ノーマル",
+   "style_id": 109,
+   "speed": 1.03,
+   "intonation": 0.92,
+   "pitch": 0.016
+  },
+  "cust": {
+   "backend": "voicevox",
+   "name": "もち子さん",
+   "style": "ノーマル",
+   "style_id": 20,
+   "speed": 1.06,
+   "intonation": 1.28,
+   "pitch": -0.004
+  }
+ },
+ "tts": {
+  "voicevox_version": "0.26.1"
+ },
+ "sha256": "2d46b4daaaeac2323bf4a478fb61cfa95adcba7d4cb30f36c502ec9e0d0885d7",
+ "duration_ms": 71744,
+ "segments": [
+  {
+   "turn": 0,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございます。サンプル通販でございます。",
+   "start_ms": 300,
+   "end_ms": 4430
+  },
+  {
+   "turn": 1,
+   "spk": "cust",
+   "kind": "text",
+   "text": "あの、住所の変更のことで電話したんですが。",
+   "start_ms": 5128,
+   "end_ms": 8218
+  },
+  {
+   "turn": 2,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご登録のIDを、お手元にございましたらお願いします。",
+   "start_ms": 8876,
+   "end_ms": 13146
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、",
+   "start_ms": 13743,
+   "end_ms": 14003
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "F8075220",
+   "start_ms": 14077,
+   "end_ms": 16917,
+   "type": "member_id",
+   "value": "F8075220",
+   "alts": [
+    "8075220"
+   ],
+   "style": "kana"
+  },
+  {
+   "turn": 3,
+   "spk": "cust",
+   "kind": "text",
+   "text": "です。",
+   "start_ms": 16973,
+   "end_ms": 17303
+  },
+  {
+   "turn": 4,
+   "spk": "op",
+   "kind": "text",
+   "text": "お名前をフルネームでお願いします。",
+   "start_ms": 17987,
+   "end_ms": 20227
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "橋本翔太",
+   "start_ms": 20961,
+   "end_ms": 22381,
+   "type": "name",
+   "value": "橋本翔太",
+   "alts": [
+    "橋本",
+    "ハシモト",
+    "ショウタ",
+    "ハシモトショウタ"
+   ],
+   "style": "full"
+  },
+  {
+   "turn": 5,
+   "spk": "cust",
+   "kind": "text",
+   "text": "といいます。",
+   "start_ms": 22511,
+   "end_ms": 23111
+  },
+  {
+   "turn": 6,
+   "spk": "op",
+   "kind": "text",
+   "text": "念のため、お生まれの年月日をお願いします。",
+   "start_ms": 23578,
+   "end_ms": 27118
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい、",
+   "start_ms": 27584,
+   "end_ms": 27844
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "1978年7月5日",
+   "start_ms": 27889,
+   "end_ms": 30359,
+   "type": "birth",
+   "value": "1978-07-05",
+   "alts": [
+    "7月5日"
+   ],
+   "style": "seireki"
+  },
+  {
+   "turn": 7,
+   "spk": "cust",
+   "kind": "text",
+   "text": "生まれです。",
+   "start_ms": 30432,
+   "end_ms": 31052
+  },
+  {
+   "turn": 8,
+   "spk": "op",
+   "kind": "text",
+   "text": "ありがとうございます、",
+   "start_ms": 31792,
+   "end_ms": 33092
+  },
+  {
+   "turn": 8,
+   "spk": "op",
+   "kind": "pii",
+   "text": "橋本",
+   "start_ms": 33232,
+   "end_ms": 33942,
+   "type": "name",
+   "value": "橋本",
+   "alts": [
+    "ハシモト"
+   ],
+   "style": "surname"
+  },
+  {
+   "turn": 8,
+   "spk": "op",
+   "kind": "text",
+   "text": "様。",
+   "start_ms": 33982,
+   "end_ms": 34372
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "お届け先を、",
+   "start_ms": 35064,
+   "end_ms": 35964
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "千葉県船橋市本町1丁目14番11号 メゾン桜302号室",
+   "start_ms": 36072,
+   "end_ms": 43792,
+   "type": "address",
+   "value": "千葉県船橋市本町1-14-11 メゾン桜302",
+   "alts": [
+    "1-14-11"
+   ],
+   "style": "banchi"
+  },
+  {
+   "turn": 9,
+   "spk": "cust",
+   "kind": "text",
+   "text": "でお願いします。",
+   "start_ms": 43882,
+   "end_ms": 44812
+  },
+  {
+   "turn": 10,
+   "spk": "op",
+   "kind": "text",
+   "text": "ご連絡先にお変わりはございませんか。",
+   "start_ms": 45361,
+   "end_ms": 48171
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "text",
+   "text": "それも変わって、",
+   "start_ms": 48637,
+   "end_ms": 49537
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "pii",
+   "text": "06-5526-0068",
+   "start_ms": 49651,
+   "end_ms": 53311,
+   "type": "phone",
+   "value": "0655260068",
+   "alts": [],
+   "style": "kana"
+  },
+  {
+   "turn": 11,
+   "spk": "cust",
+   "kind": "text",
+   "text": "なんですけど。",
+   "start_ms": 53365,
+   "end_ms": 54135
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "pii",
+   "text": "06-5526-0068",
+   "start_ms": 54654,
+   "end_ms": 58534,
+   "type": "phone",
+   "value": "0655260068",
+   "alts": [],
+   "style": "digits"
+  },
+  {
+   "turn": 12,
+   "spk": "op",
+   "kind": "text",
+   "text": "で間違いございませんか。",
+   "start_ms": 58677,
+   "end_ms": 60387
+  },
+  {
+   "turn": 13,
+   "spk": "cust",
+   "kind": "text",
+   "text": "はい。",
+   "start_ms": 61110,
+   "end_ms": 61370
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "手続きは",
+   "start_ms": 61934,
+   "end_ms": 62754
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "nonpii",
+   "text": "5営業日",
+   "start_ms": 62805,
+   "end_ms": 63635,
+   "type": "count"
+  },
+  {
+   "turn": 14,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほどかかります。",
+   "start_ms": 63721,
+   "end_ms": 64631
+  },
+  {
+   "turn": 15,
+   "spk": "op",
+   "kind": "text",
+   "text": "ほかにご不明な点はございますか。",
+   "start_ms": 65087,
+   "end_ms": 67437
+  },
+  {
+   "turn": 16,
+   "spk": "cust",
+   "kind": "text",
+   "text": "大丈夫です。",
+   "start_ms": 67916,
+   "end_ms": 68756
+  },
+  {
+   "turn": 17,
+   "spk": "op",
+   "kind": "text",
+   "text": "お電話ありがとうございました。",
+   "start_ms": 69274,
+   "end_ms": 71244
+  }
+ ]
+}
