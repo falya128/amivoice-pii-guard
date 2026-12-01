@@ -19,11 +19,12 @@ import json
 import tempfile
 import threading
 import uuid
+import wave
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .amivoice import normalize_engine
+from .amivoice import load_appkey, normalize_engine
 from .audio import read_wav, write_wav
 from .detect import METHODS
 from .mask_audio import GUARDS
@@ -81,18 +82,20 @@ def do_mask(req: dict, allow_api: bool) -> dict:
                                 .read_text(encoding="utf-8"))
             engine, saved = s["engine"], False
             original = base64.b64encode(wav.read_bytes()).decode("ascii")
+            x, sr = read_wav(wav)
         else:
             wav = Path(tmp) / "upload.wav"
             wav.write_bytes(base64.b64decode(req["wav"]))
+            x, sr = read_wav(wav)  # （有料の）リクエストの前に WAV を確かめる（CLI と同じ）
             if req.get("json"):
-                result = json.loads(base64.b64decode(req["json"]).decode("utf-8"))
+                # utf-8-sig：Windows で保存した JSON の先頭の BOM を読み飛ばす
+                result = json.loads(base64.b64decode(req["json"]).decode("utf-8-sig"))
                 saved = True
             elif allow_api:
                 engine = normalize_engine(engine or "a-general").lstrip("-")
                 result, saved = recognize_mono(wav, engine, note=lambda m: None), False
             else:
                 raise MaskError("認識結果の JSON がありません。AmiVoice を呼ぶには --allow-api を付けて起動してください")
-        x, sr = read_wav(wav)
     warnings = []
     m = mask_call(x, sr, result, engine=engine, method=method, guard=guard, saved=saved,
                   warn=warnings.append)
@@ -136,8 +139,30 @@ def do_summarize(req: dict) -> dict:
     return {"summary": text, "model": resp.model, "sent_chars": len(r["text"])}
 
 
+def request_problem(host: str | None, ctype: str | None, port: int, post: bool) -> str | None:
+    """受け付けないリクエストなら理由を返す。ブラウザで開いたほかのサイトからの呼び出しを断るため：
+    Host がこのサーバーの名前でなければ DNS リバインディング、POST の Content-Type が JSON でなければ
+    ほかのサイトのフォームや fetch（JSON を送ると、ブラウザが先に OPTIONS で問い合わせ、このサーバーは
+    それに答えないので止まる）。"""
+    names = {f"127.0.0.1:{port}", f"localhost:{port}"}
+    if port == 80:  # 80番では、ブラウザは Host からポートを省く
+        names |= {"127.0.0.1", "localhost"}
+    if host not in names:
+        return "unexpected Host"
+    if post and (ctype or "").split(";")[0].strip().lower() != "application/json":
+        return "Content-Type must be application/json"
+    return None
+
+
 class Handler(BaseHTTPRequestHandler):
     allow_api = False
+
+    def refused(self, post: bool) -> bool:
+        why = request_problem(self.headers.get("Host"), self.headers.get("Content-Type"),
+                              self.server.server_address[1], post)
+        if why:
+            self.send(HTTPStatus.FORBIDDEN, why.encode("utf-8"), "text/plain; charset=utf-8")
+        return why is not None
 
     def send(self, code: int, body: bytes, ctype: str) -> None:
         self.send_response(code)
@@ -151,6 +176,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send(code, json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
 
     def do_GET(self) -> None:
+        if self.refused(post=False):
+            return
         if self.path == "/":
             self.send(200, PAGE.replace("__ALLOW_API__", "true" if self.allow_api else "false").encode("utf-8"),
                       "text/html; charset=utf-8")
@@ -160,11 +187,20 @@ class Handler(BaseHTTPRequestHandler):
             self.send(404, b"not found", "text/plain")
 
     def do_POST(self) -> None:
-        n = int(self.headers.get("Content-Length", 0))
+        try:
+            n = int(self.headers.get("Content-Length", 0))
+        except ValueError:
+            n = -1
+        if n < 0:  # 負の値だと本文を読み終わらず、このリクエストの処理が止まる
+            self.close_connection = True
+            return self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Content-Length が正しくありません"})
         if n > MAX_BODY:
             return self.send_json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "ファイルが大きすぎます"})
+        body = self.rfile.read(n)  # 断るときも読み終えてから返す（読み残すと接続がリセットされる）
+        if self.refused(post=True):
+            return
         try:
-            req = json.loads(self.rfile.read(n) or b"{}")
+            req = json.loads(body or b"{}")
             if self.path == "/api/mask":
                 self.send_json(200, do_mask(req, self.allow_api))
             elif self.path == "/api/summarize":
@@ -173,8 +209,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.send(404, b"not found", "text/plain")
         except PermissionError as e:
             self.send_json(HTTPStatus.CONFLICT, {"error": str(e)})
-        except (MaskError, ValueError, KeyError, OSError) as e:
+        except (MaskError, ValueError, KeyError, OSError, EOFError, wave.Error) as e:  # wave.Error：WAV でない
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": str(e)})
+        except SystemExit as e:  # APPKEY がない（load_appkey）。捕まえないと応答なしで接続が切れる
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": str(e.code)})
         except Exception as e:  # 例：anthropic の API のエラー。ページに表示する
             self.send_json(HTTPStatus.BAD_GATEWAY, {"error": f"{type(e).__name__}: {e}"})
 
@@ -284,7 +322,7 @@ pre#summary{white-space:pre-wrap;background:var(--surface);border:1px solid var(
 <label class="field">AmiVoice の認識結果 JSON（任意）<input type="file" id="json" accept=".json,application/json"></label>
 <p class="note" id="api-note"></p></div>
 <label class="field">手法<select id="method"><option>M2</option><option>M3</option><option>M2ns</option><option>M1</option><option>M0</option></select></label>
-<label class="field">聞き取れなかった区間の保険（--guard）<select id="guard"><option value="context">context（既定）</option><option value="all">all</option><option value="off">off</option></select></label>
+<label class="field">聞き逃した区間のマスク（--guard）<select id="guard"><option value="context">context（既定）</option><option value="all">all</option><option value="off">off</option></select></label>
 <button class="primary" id="run">マスクする</button>
 <p class="err" id="err1" role="alert"></p>
 </aside>
@@ -361,7 +399,7 @@ function renderTimeline(res) {
 }
 function renderStats(res) {
   const s = res.stats, dl = $("stats"); dl.innerHTML = "";
-  const rows = [["エンジン", s.engine], ["手法", s.method], ["保険（--guard）", s.guard], ["時刻のずれ", `${s.offset_ms}ms`],
+  const rows = [["エンジン", s.engine], ["手法", s.method], ["聞き逃した区間のマスク（--guard）", s.guard], ["時刻のずれ", `${s.offset_ms}ms`],
     ["マスクした単語", `${s.masked_tokens} / ${s.tokens}語`], ["マスクした音声", `${s.masked_audio_s} / ${s.audio_s}秒`]];
   for (const [k, v] of rows) { const d = document.createElement("div"); const dt = document.createElement("dt");
     const dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; d.append(dt, dd); dl.append(d); }
@@ -430,6 +468,11 @@ def main() -> None:
                     help="recognize uploaded WAVs without a saved result with AmiVoice (paid)")
     args = ap.parse_args()
     Handler.allow_api = args.allow_api
+    if args.allow_api:
+        try:
+            load_appkey()
+        except SystemExit as e:  # 起動は続ける（認識結果の JSON があれば鍵は要らない）
+            print(f"warning: {e.code}; WAVs without a saved result cannot be recognized")
     srv = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     print(f"PII Guard UI: http://127.0.0.1:{args.port}/  (Ctrl+C to stop; AmiVoice API "
           f"{'enabled' if args.allow_api else 'disabled'})")

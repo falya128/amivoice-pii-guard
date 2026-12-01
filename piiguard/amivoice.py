@@ -23,11 +23,13 @@ def load_appkey() -> str:
         if key:
             break
         if env.exists():
-            for line in env.read_text(encoding="utf-8").splitlines():
+            # utf-8-sig：Windows で作った .env の先頭の BOM を読み飛ばす（残ると1行目が読めない）
+            for line in env.read_text(encoding="utf-8-sig").splitlines():
                 if line.startswith("AMIVOICE_APPKEY="):
                     key = line.split("=", 1)[1].strip().strip('"')
     if not key:
-        sys.exit("AMIVOICE_APPKEY is not set (environment, or .env in the current directory)")
+        sys.exit("AMIVOICE_APPKEY is not set (environment, .env in the current directory, "
+                 "or .env in the repository)")
     return key
 
 

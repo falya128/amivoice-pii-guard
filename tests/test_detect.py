@@ -567,6 +567,65 @@ class CliExitStatus(unittest.TestCase):
         self.assertNotIn(code, (0, 3))
         self.assertFalse(out.exists())
 
+    def test_not_a_wav_is_an_error_not_a_traceback(self):
+        import subprocess
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "c.wav").write_bytes(b"not a wav")
+        (tmp / "c.json").write_text("{}", encoding="utf-8")
+        r = subprocess.run([sys.executable, "-m", "piiguard", str(tmp / "c.wav"), "--from-json",
+                            str(tmp / "c.json"), "--out", str(tmp / "out")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("error:", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+        self.assertFalse((tmp / "out").exists())
+
+    def test_not_an_amivoice_result_is_an_error_not_a_traceback(self):
+        import subprocess
+        import wave
+        tmp = Path(tempfile.mkdtemp())
+        with wave.open(str(tmp / "c.wav"), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(16000)
+            w.writeframes(b"\0\0" * 1600)
+        bad = ("[]", '{"results": [{"tokens": [{"written": "a", "starttime": "x"}]}]}', '{"results": "x"}')
+        for i, text in enumerate(bad):
+            (tmp / f"{i}.json").write_text(text, encoding="utf-8")
+            r = subprocess.run([sys.executable, "-m", "piiguard", str(tmp / "c.wav"), "--from-json",
+                                str(tmp / f"{i}.json"), "--out", str(tmp / "out")], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, text)
+            self.assertNotIn("Traceback", r.stderr, text)
+        self.assertFalse((tmp / "out").exists())
+
+    def test_saved_result_with_bom_is_read(self):
+        # Windows で保存した認識結果の JSON は先頭に BOM が付くことがある
+        import json
+        import subprocess
+        import numpy as np
+        from piiguard.audio import write_wav
+        tmp = Path(tempfile.mkdtemp())
+        write_wav(tmp / "c.wav", np.zeros(16000, dtype=np.float32), 16000)
+        res = {"results": [{"tokens": [{"written": "はい", "spoken": "はい", "confidence": 1.0,
+                                        "starttime": 100, "endtime": 300}]}]}
+        (tmp / "c.json").write_bytes(b"\xef\xbb\xbf" + json.dumps(res).encode("utf-8"))
+        r = subprocess.run([sys.executable, "-m", "piiguard", str(tmp / "c.wav"), "--from-json",
+                            str(tmp / "c.json"), "--out", str(tmp / "out")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue((tmp / "out" / "c.masked.txt").exists())
+
+
+class AppkeyFile(unittest.TestCase):
+    def test_env_with_bom_is_read(self):
+        # Windows（PowerShell 5.1 の Out-File など）で作った .env は先頭に BOM が付く
+        import os
+        from unittest import mock
+        from piiguard import amivoice
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / ".env").write_bytes(b"\xef\xbb\xbf" + b"AMIVOICE_APPKEY=from-bom-file\n")
+        env = {k: v for k, v in os.environ.items() if k != "AMIVOICE_APPKEY"}
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(Path, "cwd", return_value=tmp):
+            self.assertEqual(amivoice.load_appkey(), "from-bom-file")
+
 
 class MultiDigitReadings(unittest.TestCase):
     """読みが複数の数字になる誤認識の語（「至急/しきゅう」＝4 9）は、

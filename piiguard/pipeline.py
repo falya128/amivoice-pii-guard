@@ -72,9 +72,14 @@ def mask_call(x: np.ndarray, sr: int, result: dict, engine: str | None = None, m
               warn=print) -> Masked:
     """1通話をマスクする。`engine` が None なら結果から推定する。`saved`：結果はこの音声から
     今作ったものではない（--from-json、アップロードした JSON）ので、音声に合うか確かめる。"""
+    if not isinstance(result, dict):
+        raise MaskError("the recognition result is not a JSON object (an AmiVoice response); no output written")
     if result.get("code"):
         raise MaskError(f"AmiVoice error code={result['code']}: {result.get('message')}")
-    toks = load_tokens(result)
+    try:
+        toks = load_tokens(result)
+    except (AttributeError, TypeError, ValueError) as e:  # 形の違う JSON。トレースバックにしない
+        raise MaskError(f"the recognition result is not in the AmiVoice format ({e}); no output written") from e
     if not toks:
         # 何もマスクしないと、入力がそのまま「masked」の名前で書き出されてしまう
         raise MaskError("nothing was recognized, so nothing can be masked; no output written")

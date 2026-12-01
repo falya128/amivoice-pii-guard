@@ -25,6 +25,7 @@
 import argparse
 import json
 import sys
+import wave
 from pathlib import Path
 
 from .amivoice import normalize_engine
@@ -61,7 +62,8 @@ def main() -> None:
     try:
         x, sr = read_wav(args.wav)
         if args.from_json:
-            res = json.loads(args.from_json.read_text(encoding="utf-8"))
+            # utf-8-sig：Windows で保存した JSON の先頭の BOM を読み飛ばす
+            res = json.loads(args.from_json.read_text(encoding="utf-8-sig"))
         else:
             res = recognize_mono(args.wav, engine)
             if args.keep_raw:
@@ -69,7 +71,7 @@ def main() -> None:
                 raw.parent.mkdir(parents=True, exist_ok=True)
                 raw.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
                 print(f"recognition result (unmasked, contains PII) -> {raw}")
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, EOFError, wave.Error) as e:  # wave.Error：WAV でない・壊れたファイル
         sys.exit(f"error: {e}")
     try:
         m = mask_call(x, sr, res, engine=None if (args.from_json and args.engine is None) else engine,
